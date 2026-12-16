@@ -1,0 +1,48 @@
+{
+  "forecast_year": 2025,
+  "trained_on": "targets 2002\u20132024",
+  "surge_threshold": 50000,
+  "backtest_years": "2013\u20132024",
+  "backtest_mean": [
+    {
+      "method": "model",
+      "spearman": 0.6040978968672713,
+      "top10_recall": 0.5
+    },
+    {
+      "method": "persistence",
+      "spearman": 0.5528218171011088,
+      "top10_recall": 0.5166666666666667
+    }
+  ],
+  "surge": {
+    "auc_model": 0.951499330655957,
+    "auc_persistence": 0.8771151271753681,
+    "auc_model_from_calm": 0.9322278911564625,
+    "auc_persistence_from_calm": 0.7861607142857144,
+    "onset_surges": 48,
+    "onsets_in_top15_model": 18,
+    "onsets_in_top15_persistence": 19
+  },
+  "total_forecast": 2606461.5198500957,
+  "features": {
+    "log_displaced": "Displaced abroad (log)",
+    "log_new": "Newly displaced this year (log)",
+    "displaced_growth": "Growth in displaced abroad",
+    "displaced_per_1k": "Displaced abroad per 1,000",
+    "log_deaths": "Conflict deaths (log)",
+    "deaths_change": "Change in conflict deaths (log)",
+    "deaths_per_100k": "Conflict deaths per 100,000",
+    "log_neighbour_deaths": "Conflict deaths in neighbouring countries (log)",
+    "log_idp_conflict": "New internal displacement, conflict (log)",
+    "log_idp_disaster": "New internal displacement, disasters (log)",
+    "political_stability": "Political stability",
+    "government_effectiveness": "Government effectiveness",
+    "gdp_growth": "GDP growth",
+    "log_inflation": "Inflation (log)",
+    "log_gdp_ppp": "GDP per capita, PPP (log)",
+    "log_pop": "Population (log)",
+    "youth_share": "Population under 15"
+  },
+  "target": "new cross-border displacement: increase in UNHCR refugees + asylum seekers + others in need of international protection abroad"
+}

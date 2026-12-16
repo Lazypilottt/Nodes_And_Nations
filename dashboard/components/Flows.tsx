@@ -31,15 +31,38 @@ export default function Flows({ data, year, onOpenBrief }: { data: Dataset; year
 
 function ChordCard({ data, year }: { data: Dataset; year: Year }) {
   const [level, setLevel] = useState<'continent' | 'region'>('continent');
+  const [measure, setMeasure] = useState<'stock' | 'flows'>('stock');
   const [active, setActive] = useState<number | null>(null);
-  const flows = data.region_flows[year]?.[level];
+  // Five-year flows ending at the selected snapshot (the first snapshot uses 1990–1995)
+  const periods = Object.keys(data.region_flows_5y ?? {}).map(Number).sort((a, b) => a - b);
+  const period = periods.length ? Math.max(periods[0], Math.min(periods[periods.length - 1], year - 5)) : null;
+  const flows = measure === 'stock' ? data.region_flows[year]?.[level] : period != null ? data.region_flows_5y[period]?.[level] : undefined;
+  const title = measure === 'stock' ? `Who lives where, ${year}` : `Who moved where, ${period}–${(period ?? 0) + 5}`;
 
   return (
     <Card
       className="lg:col-span-3"
-      title={`Who moves where, ${year}`}
-      subtitle="Migrant stock between world regions. Ribbons point from origin to destination; loops are moves within a region."
+      title={title}
+      subtitle={
+        measure === 'stock'
+          ? 'Migrant stock between world regions: people living outside their region of birth. Ribbons point from origin to destination; loops are moves within a region.'
+          : 'Estimated moves during the five-year period (Abel & Cohen). Flows show where migration is happening now rather than where it has accumulated.'
+      }
       actions={
+        <div className="flex flex-wrap gap-2">
+        <Segmented
+          size="xs"
+          ariaLabel="Measure"
+          value={measure}
+          onChange={(m) => {
+            setMeasure(m);
+            setActive(null);
+          }}
+          options={[
+            { value: 'stock', label: 'Stock' },
+            { value: 'flows', label: '5-year flows' },
+          ]}
+        />
         <Segmented
           size="xs"
           ariaLabel="Region level"
@@ -53,14 +76,15 @@ function ChordCard({ data, year }: { data: Dataset; year: Year }) {
             { value: 'region', label: 'Regions' },
           ]}
         />
+        </div>
       }
     >
       {!flows ? (
         <Empty>No flow data for {year}</Empty>
       ) : (
         <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_14rem]">
-          <ChordDiagram flows={flows} active={active} onActive={setActive} level={level} year={year} />
-          <ChordSide flows={flows} active={active} />
+          <ChordDiagram flows={flows} active={active} onActive={setActive} level={level} year={measure === 'stock' ? year : -(period ?? 0)} />
+          <ChordSide flows={flows} active={active} moves={measure === 'flows'} />
         </div>
       )}
     </Card>
@@ -116,7 +140,7 @@ function ChordDiagram({
                   transition={{ duration: 0.3, delay: active == null ? Math.min(i * 0.004, 0.4) : 0 }}
                 >
                   <title>
-                    {`${flows.labels[c.source.index]} → ${flows.labels[c.target.index]}: ${fmtCompact(c.source.value)} migrants`}
+                    {`${flows.labels[c.source.index]} → ${flows.labels[c.target.index]}: ${fmtCompact(c.source.value)} ${year < 0 ? 'moves' : 'migrants'}`}
                   </title>
                 </motion.path>
               );
@@ -156,7 +180,7 @@ function ChordDiagram({
   );
 }
 
-function ChordSide({ flows, active }: { flows: RegionFlows; active: number | null }) {
+function ChordSide({ flows, active, moves }: { flows: RegionFlows; active: number | null; moves: boolean }) {
   if (active == null) {
     const total = flows.matrix.flat().reduce((a, b) => a + b, 0);
     const within = flows.matrix.reduce((a, row, i) => a + row[i], 0);
@@ -166,7 +190,8 @@ function ChordSide({ flows, active }: { flows: RegionFlows; active: number | nul
         <p>to see where its emigrants live and where its immigrants come from.</p>
         <p>
           <span className="text-lg font-semibold tabular-nums text-zinc-900">{Math.round((within / total) * 100)}%</span>
-          <br />of migrants live in their own {flows.labels.length > 8 ? 'region' : 'continent'}.
+          <br />
+          {moves ? 'of moves stayed within' : 'of migrants live in'} their own {flows.labels.length > 8 ? 'region' : 'continent'}.
         </p>
       </div>
     );
@@ -194,11 +219,11 @@ function ChordSide({ flows, active }: { flows: RegionFlows; active: number | nul
         {label}
       </p>
       <div>
-        <div className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">Its emigrants live in</div>
+        <div className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">{moves ? 'People leaving it went to' : 'Its emigrants live in'}</div>
         {list(out)}
       </div>
       <div>
-        <div className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">Its immigrants come from</div>
+        <div className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">{moves ? 'People arriving came from' : 'Its immigrants come from'}</div>
         {list(inn)}
       </div>
     </motion.div>

@@ -11,6 +11,7 @@ scripts/build_pipeline.py so the figures match the data.
 """
 
 import re
+import json
 import sys
 from pathlib import Path
 
@@ -694,6 +695,92 @@ def fig_corridor_gaps():
     save(fig, "19_corridor_gaps.png")
 
 
+# ── 20. Early warning ─────────────────────────────────────────────────────────
+def fig_early_warning():
+    p = EXPORTS / "early_warning_forecast.csv"
+    if not p.exists():
+        print("  - skipped early warning (run notebooks/10 first)")
+        return
+    meta = json.loads((EXPORTS / "early_warning_meta.json").read_text())
+    fc = pd.read_csv(p).nlargest(12, "predicted_new").iloc[::-1]
+    year = meta["forecast_year"]
+    latest_col = f"new_{year - 1}"
+    fig, ax = plt.subplots(figsize=(8, 5))
+    colors = [SERIES[1] if pr >= 0.5 else BLUE_RAMP[2] for pr in fc["surge_probability"]]
+    ax.barh([name(i) for i in fc["iso3"]], fc["predicted_new"], color=colors, height=0.62, edgecolor=SURFACE, linewidth=1.5)
+    ax.scatter(fc[latest_col], range(len(fc)), marker="|", s=160, color=INK, zorder=3, label=f"New in {year - 1}")
+    for k, (v, last, pr) in enumerate(zip(fc["predicted_new"], fc[latest_col], fc["surge_probability"])):
+        ax.text(max(v, last) * 1.04, k, f" {pr:.0%}", va="center", fontsize=8, color=INK_2)
+    ax.set_xscale("log")
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v / 1e6:g}M" if v >= 1e6 else f"{v / 1e3:g}k"))
+    ax.grid(axis="y", visible=False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel(f"Forecast new cross-border displacement in {year} (log scale)")
+    from matplotlib.patches import Patch
+    handles = [Patch(color=SERIES[1], label="Surge probability ≥ 50%"), Patch(color=BLUE_RAMP[2], label="Below 50%"),
+               ax.get_legend_handles_labels()[0][0]]
+    ax.legend(handles=handles, loc="lower right")
+    s = meta["surge"]
+    ax.set_title(f"Displacement early warning for {year}")
+    subtitle(ax, f"Labels: surge probability. Back-test surge AUC {s['auc_model']:.2f} vs {s['auc_persistence']:.2f} "
+                 f"for “same as last year”")
+    save(fig, "20_early_warning.png")
+
+
+# ── 21. Labour outlook ────────────────────────────────────────────────────────
+def fig_labour_outlook():
+    p = EXPORTS / "labour_outlook.csv"
+    if not p.exists():
+        print("  - skipped labour outlook (run notebooks/11 first)")
+        return
+    o = pd.read_csv(p).dropna(subset=["wa_change_2035"])
+    meta = json.loads((EXPORTS / "labour_meta.json").read_text())
+    d = pd.concat([o.nsmallest(10, "wa_change_2035"), o.nlargest(10, "wa_change_2035")]).sort_values("wa_change_2035")
+    fig, ax = plt.subplots(figsize=(8, 6))
+    colors = [SERIES[0] if v < 0 else SERIES[1] for v in d["wa_change_2035"]]
+    ax.barh([name(i) for i in d["iso3"]], d["wa_change_2035"] / 1e6, color=colors, height=0.66, edgecolor=SURFACE, linewidth=1.5)
+    for k, (v, pct) in enumerate(zip(d["wa_change_2035"] / 1e6, d["wa_change_2035_pct"])):
+        ax.text(v, k, f"  {pct:+.0f}%  " if v >= 0 else f"{pct:+.0f}%  ", va="center", ha="left" if v >= 0 else "right",
+                fontsize=8, color=INK_2)
+    ax.axvline(0, color=INK_2, lw=0.8)
+    ax.grid(axis="y", visible=False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Change in working-age population (15–64), 2025–2035, millions")
+    sh, gr = meta["shrinking"], meta["growing"]
+    ax.set_title("Where workers will be scarce, and where they will be plentiful")
+    subtitle(ax, f"{sh['countries']} countries lose {abs(sh['change']) / 1e6:.0f}M working-age people by 2035; "
+                 f"{gr['countries']} add {gr['change'] / 1e6:.0f}M (World Bank projections)")
+    save(fig, "21_labour_outlook.png")
+
+
+# ── 22. Remittance fees ───────────────────────────────────────────────────────
+def fig_remittance_fees():
+    p = EXPORTS / "diaspora_markets.csv"
+    if not p.exists():
+        print("  - skipped remittance fees (run notebooks/12 first)")
+        return
+    meta = json.loads((EXPORTS / "remittance_meta.json").read_text())
+    m = pd.read_csv(p)
+    m = m[m["home_income_group"].ne("High income")].nlargest(12, "fees_usd").iloc[::-1]
+    fig, ax = plt.subplots(figsize=(8, 5.2))
+    labels = [f"{name(h)} → {name(o)}" for h, o in zip(m["host_iso3"], m["home_iso3"])]
+    ax.barh(labels, m["fees_usd"] / 1e6, color=SERIES[2], height=0.62, edgecolor=SURFACE, linewidth=1.5, label="Estimated fees")
+    ax.barh(labels, m["savings_3pct_usd"] / 1e6, color=SERIES[1], height=0.62, edgecolor=SURFACE, linewidth=1.5,
+            label="Saved if the cost fell to 3%")
+    for k, (fee, cost, flow) in enumerate(zip(m["fees_usd"] / 1e6, m["cost_pct"], m["remit_usd"] / 1e9)):
+        ax.text(fee, k, f"  {cost:.1f}% of ${flow:.0f}bn", va="center", fontsize=8, color=INK_2)
+    ax.set_xlim(0, (m["fees_usd"] / 1e6).max() * 1.35)
+    ax.grid(axis="y", visible=False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("US$ millions per year")
+    ax.legend(loc="lower right")
+    lo, hi = meta["scenarios_lmic"]["country_averages"], meta["scenarios_lmic"]["usd200_global_average"]
+    ax.set_title("What migrants pay to send money home")
+    subtitle(ax, f"Largest corridors by estimated fees. Families in low- and middle-income countries lose "
+                 f"${lo['fees_usd'] / 1e9:.0f}–{hi['fees_usd'] / 1e9:.0f}bn a year")
+    save(fig, "22_remittance_fees.png")
+
+
 def main():
     print(f"Writing figures to {OUT.relative_to(ROOT)}/")
     shapes, centroids = load_map()
@@ -715,6 +802,9 @@ def main():
     fig_ablation()
     fig_displacement_backtest()
     fig_corridor_gaps()
+    fig_early_warning()
+    fig_labour_outlook()
+    fig_remittance_fees()
 
 
 if __name__ == "__main__":

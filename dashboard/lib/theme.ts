@@ -28,6 +28,7 @@ export const RELIGION_COLORS: Record<string, string> = {
   Buddhism: '#db2777',
   Judaism: '#7c3aed',
   Unaffiliated: '#64748b',
+  Other: '#a16207',
 };
 
 export const INCOME_ORDER = ['High income', 'Upper middle income', 'Lower middle income', 'Low income'];
@@ -98,4 +99,30 @@ export function fmtNum(n: number | null | undefined, digits = 2): string {
 export function fmtPct(n: number | null | undefined, digits = 0): string {
   if (n === null || n === undefined || !Number.isFinite(n)) return '—';
   return `${(n * 100).toFixed(digits)}%`;
+}
+
+/** Light-to-dark red ramp for risk (0–1). */
+export function riskColor(t: number): string {
+  const stops = [
+    [254, 226, 226],
+    [252, 165, 165],
+    [239, 68, 68],
+    [185, 28, 28],
+    [127, 29, 29],
+  ];
+  const x = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(x));
+  const f = x - i;
+  const c = stops[i].map((v, k) => Math.round(v + (stops[i + 1][k] - v) * f));
+  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+}
+
+/** Diverging blue (−1) → grey (0) → orange (+1), e.g. shrinking vs growing workforces. */
+export function divergingColor(t: number): string {
+  const x = Math.max(-1, Math.min(1, t));
+  const mid = [212, 212, 216];
+  const end = x < 0 ? [29, 78, 216] : [234, 88, 12];
+  const f = Math.abs(x);
+  const c = mid.map((v, k) => Math.round(v + (end[k] - v) * f));
+  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 }

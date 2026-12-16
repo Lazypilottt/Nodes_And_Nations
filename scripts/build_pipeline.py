@@ -12,6 +12,10 @@ Runs every numbered script in notebooks/ in order:
   07 migration drivers (correlates, migration hump, PPML gravity)
   08 displacement forecast (UNHCR destination model and crisis back-tests)
   09 corridor potential (corridors far larger or smaller than gravity predicts)
+  10 displacement early warning (next-year forecast and host outlook)
+  11 labour mobility partnerships (labour need and supply, partner feasibility)
+  12 remittance and diaspora markets (corridor volumes, fees, savings at 3%)
+  13 data catalog (provenance, reliability tiers and coverage)
 
 Usage:
     python scripts/build_pipeline.py         # run full pipeline
@@ -75,6 +79,10 @@ def summarize_outputs():
         (exports / 'gravity_ppml.csv', 'gravity_ppml.csv'),
         (exports / 'displacement_shares.csv', 'displacement_shares.csv'),
         (exports / 'corridor_potential.csv', 'corridor_potential.csv'),
+        (exports / 'early_warning_forecast.csv', 'early_warning_forecast.csv'),
+        (exports / 'labour_pairs.csv', 'labour_pairs.csv'),
+        (exports / 'diaspora_markets.csv', 'diaspora_markets.csv'),
+        (exports / 'data_catalog.json', 'data_catalog.json'),
     ]
 
     for path, label in items:

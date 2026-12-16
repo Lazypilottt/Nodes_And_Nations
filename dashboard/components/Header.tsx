@@ -1,19 +1,29 @@
-import { motion } from 'framer-motion';
-import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
 import { fmtCompact, fmtInt } from '../lib/theme';
 import { type ThemeMode, useTheme } from '../lib/themeContext';
-import { SNAPSHOT_YEARS, type View, type Year } from '../lib/types';
+import { SNAPSHOT_YEARS, YEAR_VIEWS, type View, type Year } from '../lib/types';
 import { CountUp } from './ui';
 
-export const TABS: { id: View; label: string }[] = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'planner', label: 'Displacement planner' },
+/** Decision tools, always visible */
+export const TOOL_TABS: { id: View; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'planner', label: 'Displacement' },
+  { id: 'warning', label: 'Early warning' },
+  { id: 'labour', label: 'Labour partners' },
+  { id: 'markets', label: 'Remittances & markets' },
   { id: 'brief', label: 'Country brief' },
-  { id: 'flows', label: 'Flows & gaps' },
-  { id: 'drivers', label: 'Drivers' },
-  { id: 'topology', label: 'Network' },
-  { id: 'distributions', label: 'Distributions' },
-  { id: 'comparator', label: 'Compare' },
+];
+
+/** Research views, under "Explore" */
+export const EXPLORE_TABS: { id: View; label: string; hint: string }[] = [
+  { id: 'overview', label: 'Migration map', hint: 'Corridors, centrality, communities' },
+  { id: 'flows', label: 'Flows & gaps', hint: 'Who moves where; corridors far from expectation' },
+  { id: 'drivers', label: 'Drivers', hint: 'What high-migration countries have in common' },
+  { id: 'topology', label: 'Network', hint: 'Hubs, blocs and regression results' },
+  { id: 'distributions', label: 'Distributions', hint: 'Migrant stock by region, income and more' },
+  { id: 'comparator', label: 'Compare', hint: 'Two countries side by side' },
+  { id: 'data', label: 'Data & sources', hint: 'Provenance, coverage and downloads' },
 ];
 
 interface HeaderProps {
@@ -22,7 +32,79 @@ interface HeaderProps {
   view: View;
   onViewChange: (v: View) => void;
   networkSummary: Record<string, any>[];
-  modularityScores: Record<string, any>[];
+  remittanceTotal?: number | null;
+}
+
+function ExploreMenu({ view, onViewChange }: { view: View; onViewChange: (v: View) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const current = EXPLORE_TABS.find((t) => t.id === view);
+
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('mousedown', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className={`relative flex items-center gap-1 whitespace-nowrap pb-2.5 pt-3 text-sm transition-colors ${
+          current ? 'font-medium text-zinc-900' : 'text-zinc-500 hover:text-zinc-800'
+        }`}
+      >
+        {current ? `Explore · ${current.label}` : 'Explore'}
+        <motion.svg width="10" height="10" viewBox="0 0 10 10" aria-hidden animate={{ rotate: open ? 180 : 0 }}>
+          <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </motion.svg>
+        {current && (
+          <motion.span
+            layoutId="tab-underline"
+            className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-blue-600 dark:bg-blue-400"
+            transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+          />
+        )}
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="menu"
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.15 }}
+            className="absolute left-0 top-full z-40 mt-1 w-72 overflow-hidden rounded-xl border border-zinc-200 bg-white p-1 shadow-xl"
+          >
+            {EXPLORE_TABS.map((t) => (
+              <button
+                key={t.id}
+                role="menuitem"
+                onClick={() => {
+                  onViewChange(t.id);
+                  setOpen(false);
+                }}
+                className={`block w-full rounded-lg px-3 py-2 text-left transition-colors hover:bg-zinc-100 ${view === t.id ? 'bg-zinc-100' : ''}`}
+              >
+                <span className="block text-sm text-zinc-900">{t.label}</span>
+                <span className="block text-[11px] text-zinc-500">{t.hint}</span>
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }
 
 const THEME_ICONS: Record<ThemeMode, React.ReactNode> = {
@@ -75,7 +157,7 @@ function ThemeSwitch() {
   );
 }
 
-export default function Header({ year, onYearChange, view, onViewChange, networkSummary, modularityScores }: HeaderProps) {
+export default function Header({ year, onYearChange, view, onViewChange, networkSummary, remittanceTotal }: HeaderProps) {
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -95,7 +177,6 @@ export default function Header({ year, onYearChange, view, onViewChange, network
 
   const current = networkSummary.find((s) => Number(s.year) === year);
   const base = networkSummary.find((s) => Number(s.year) === SNAPSHOT_YEARS[0]);
-  const q = modularityScores.find((m) => Number(m.year) === year && m.algorithm === 'louvain');
   const growth =
     current && base && base.total_migrant_stock
       ? (current.total_migrant_stock - base.total_migrant_stock) / base.total_migrant_stock
@@ -153,9 +234,9 @@ export default function Header({ year, onYearChange, view, onViewChange, network
               </dd>
             </div>
             <div>
-              <dt className="text-zinc-500">Modularity Q</dt>
+              <dt className="text-zinc-500">Sent home, 2024</dt>
               <dd className="font-semibold tabular-nums text-zinc-900">
-                <CountUp value={q?.modularity_q} format={(n) => n.toFixed(3)} />
+                <CountUp value={remittanceTotal} format={(n) => `$${fmtCompact(n, 0)}`} />
               </dd>
             </div>
           </dl>
@@ -164,8 +245,8 @@ export default function Header({ year, onYearChange, view, onViewChange, network
       </div>
 
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-x-6 gap-y-2 px-4 sm:px-6 lg:px-8">
-        <nav className="-mb-px flex max-w-full gap-5 overflow-x-auto" aria-label="Sections">
-          {TABS.map((t) => (
+        <nav className="-mb-px flex max-w-full items-end gap-5 overflow-x-auto sm:overflow-visible" aria-label="Sections">
+          {TOOL_TABS.map((t) => (
             <button
               key={t.id}
               onClick={() => onViewChange(t.id)}
@@ -184,8 +265,11 @@ export default function Header({ year, onYearChange, view, onViewChange, network
               )}
             </button>
           ))}
+          <span className="mb-3 h-4 w-px shrink-0 bg-zinc-200" aria-hidden />
+          <ExploreMenu view={view} onViewChange={onViewChange} />
         </nav>
 
+        {YEAR_VIEWS.includes(view) && (
         <div className="flex items-center gap-2 pb-2">
           <button
             onClick={togglePlay}
@@ -225,6 +309,7 @@ export default function Header({ year, onYearChange, view, onViewChange, network
             ))}
           </div>
         </div>
+        )}
       </div>
     </header>
   );

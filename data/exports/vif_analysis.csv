@@ -1,9 +1,9 @@
 model,predictor,vif,multicollinearity_flag
 full_model_pooled,const,1.0,False
-full_model_pooled,log_population,1.1554886822423744,False
-full_model_pooled,log_gdp_per_capita,4.462669667346617,False
-full_model_pooled,conflict_intensity,1.0238662716421953,False
-full_model_pooled,unemployment,1.1165144084310232,False
-full_model_pooled,education_index,1.5694502885655537,False
-full_model_pooled,visa_openness_index,2.669063343280329,False
-full_model_pooled,climate_vulnerability,3.495787415132288,False
+full_model_pooled,log_population,1.1680002930156466,False
+full_model_pooled,log_gdp_per_capita,4.507511906102018,False
+full_model_pooled,conflict_intensity,1.1433934908465464,False
+full_model_pooled,unemployment,1.122804703210799,False
+full_model_pooled,education_index,1.5705634999947378,False
+full_model_pooled,visa_openness_index,2.6669648157049224,False
+full_model_pooled,climate_vulnerability,3.5044634971128925,False

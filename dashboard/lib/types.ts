@@ -1,9 +1,16 @@
 export type Year = 1990 | 1995 | 2000 | 2005 | 2010 | 2015 | 2020 | 2025;
 export const SNAPSHOT_YEARS: Year[] = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];
 
-export type View = 'overview' | 'planner' | 'brief' | 'flows' | 'drivers' | 'topology' | 'distributions' | 'comparator';
-export const VIEWS: View[] = ['overview', 'planner', 'brief', 'flows', 'drivers', 'topology', 'distributions', 'comparator'];
-export type MapMode = 'corridors' | 'centrality' | 'communities' | 'religion' | 'simulation';
+export type View =
+  | 'home' | 'planner' | 'warning' | 'labour' | 'markets' | 'brief'
+  | 'overview' | 'flows' | 'drivers' | 'topology' | 'distributions' | 'comparator' | 'data';
+export const VIEWS: View[] = [
+  'home', 'planner', 'warning', 'labour', 'markets', 'brief',
+  'overview', 'flows', 'drivers', 'topology', 'distributions', 'comparator', 'data',
+];
+/** Views that depend on the snapshot year selector */
+export const YEAR_VIEWS: View[] = ['overview', 'flows', 'drivers', 'topology', 'distributions', 'comparator', 'brief'];
+export type MapMode = 'corridors' | 'centrality' | 'communities' | 'religion' | 'simulation' | 'risk';
 
 export interface NodeRow {
   iso3: string;
@@ -39,6 +46,10 @@ export interface NodeRow {
   homicide_rate: number | null;
   refugees_hosted_per_1k: number | null;
   refugees_abroad_per_1k: number | null;
+  conflict_deaths: number | null;
+  conflict_deaths_per_100k: number | null;
+  idp_stock_idmc: number | null;
+  religion_source: string | null;
 }
 
 export interface EdgeRow {
@@ -157,6 +168,130 @@ export interface Displacement {
   meta: Record<string, any> | null;
 }
 
+export interface WarningRow {
+  iso3: string;
+  displaced: number;
+  new_latest: number;
+  deaths_latest: number;
+  deaths_prev: number;
+  neighbour_deaths: number;
+  idp_new_conflict: number | null;
+  idp_new_disaster: number | null;
+  political_stability: number | null;
+  population: number;
+  predicted_new: number;
+  surge_probability: number;
+}
+
+export interface HostOutlookRow {
+  dest_iso3: string;
+  expected_arrivals: number;
+  population: number;
+  per_1k: number;
+  main_origins: string;
+}
+
+export interface EarlyWarning {
+  forecast: WarningRow[];
+  history: { iso3: string; year: number; displaced: number; deaths: number }[];
+  backtest: { forecast_year: number; method: 'model' | 'persistence'; spearman: number; top10_recall: number; total_predicted: number; total_actual: number }[];
+  importance: { feature: string; label: string; importance: number }[];
+  hosts: HostOutlookRow[];
+  meta: Record<string, any> | null;
+}
+
+export interface CatalogSource {
+  id: string;
+  name: string;
+  provider: string;
+  url: string;
+  licence: string;
+  tier: 'official' | 'research' | 'index' | 'modelled' | 'derived';
+  description: string;
+  variables: string[];
+  files: { path: string; exists: boolean; updated?: string; size_kb?: number; files?: number }[];
+}
+
+export interface Catalog {
+  generated_at: string;
+  countries: number;
+  snapshot_years: number[];
+  tiers: Record<string, string>;
+  sources: CatalogSource[];
+  coverage: Record<string, { source: string; by_year: Record<string, number> }>;
+  notes: Record<string, number>;
+}
+
+export interface LabourOutlookRow {
+  iso3: string;
+  working_age_2025: number | null;
+  working_age_2035: number | null;
+  working_age_2050: number | null;
+  wa_change_2035: number | null;
+  wa_change_2035_pct: number | null;
+  wa_change_2050_pct: number | null;
+  old_age_dependency_2025: number | null;
+  old_age_dependency_2035: number | null;
+  unemployment: number | null;
+  youth_unemployment: number | null;
+  gdp_pc_ppp: number | null;
+  emigrant_rate: number | null;
+  health_workers_per_10k: number | null;
+  uhc_index: number | null;
+  health_safeguard: 'meets_criteria' | 'below_criteria' | 'unknown';
+  need_index: number | null;
+  /** Need plus existing reliance on migrant workers (used when looking for destinations) */
+  demand_index: number | null;
+  immigrant_share: number | null;
+  supply_index: number | null;
+  readiness_index: number | null;
+  active_conflict: boolean;
+  workforce_trend: 'shrinking' | 'stable_or_slow' | 'fast_growing';
+}
+
+export interface Labour {
+  outlook: LabourOutlookRow[];
+  top_pairs: Record<string, any>[];
+  meta: Record<string, any> | null;
+}
+
+export interface MarketRow {
+  home_iso3: string;
+  host_iso3: string;
+  home_income_group: string | null;
+  migrants_2015: number | null;
+  migrants_2020: number | null;
+  migrants_2024: number;
+  growth_2015_24: number | null;
+  cagr_2015_24: number | null;
+  remit_usd: number | null;
+  per_migrant_usd: number | null;
+  cost_pct: number;
+  cost_basis: 'both' | 'receiving' | 'sending' | 'global';
+  fees_usd: number | null;
+  savings_3pct_usd: number | null;
+}
+
+export interface RemittanceCountry {
+  iso3: string;
+  received_usd: number | null;
+  paid_usd: number | null;
+  paid_implied_usd: number | null;
+  cost_to_pct: number | null;
+  cost_from_pct: number | null;
+  fees_on_inflows_usd: number | null;
+  savings_on_inflows_usd: number | null;
+  remittances_gdp_pct: number | null;
+  emigrants_2024: number | null;
+  immigrants_2024: number | null;
+}
+
+export interface Remittance {
+  countries: RemittanceCountry[];
+  top_savings: MarketRow[];
+  meta: Record<string, any> | null;
+}
+
 export interface Dataset {
   nodes: NodeRow[];
   edges: EdgeRow[];
@@ -169,5 +304,11 @@ export interface Dataset {
   model_metrics: Record<string, any> | null;
   drivers: Drivers;
   region_flows: Record<number, { continent: RegionFlows; region: RegionFlows }>;
+  /** Five-year flows (Abel & Cohen), keyed by the period's first year */
+  region_flows_5y: Record<number, { continent: RegionFlows; region: RegionFlows }>;
   displacement: Displacement;
+  early_warning: EarlyWarning;
+  labour: Labour;
+  remittance: Remittance;
+  catalog: Catalog | null;
 }

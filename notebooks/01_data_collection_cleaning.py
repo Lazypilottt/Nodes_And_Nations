@@ -5,8 +5,10 @@ Nodes and Nations: A Complex Network Study of Global Migration
 
 Steps:
   1. Parse UN DESA bilateral migration stock Excel → long format (covering all 235 countries/territories)
-  2. Download/cache supplementary factor data (26 World Bank indicators incl. governance,
-     UNHCR displacement, UNDP Education, UCDP Conflict, CEPII geography)
+  2. Download/cache supplementary factor data: 28 World Bank indicators (incl.
+     governance and IDMC internal displacement), UNHCR displacement, UCDP
+     conflict deaths, Pew religion, IDMC displaced population, UNDP education,
+     CEPII geography, and Abel & Cohen bilateral flows
   3. Merge and harmonize Henley Passport Index and ND-GAIN Climate Vulnerability
   4. Extrapolate snapshots for complete 1990-2025 panel series
   5. Export migration_long.csv and factors_panel.csv
@@ -34,8 +36,9 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
+from data.worldbank import fetch_indicator as fetch_wb_indicator
 from data.loader import (
-    paths, load_ndgain, load_henley, load_conflict_long, load_religions,
+    paths, load_ndgain, load_henley, load_religions,
     load_cultural_integration, load_geography_country,
 )
 
@@ -85,7 +88,23 @@ WB_INDICATORS = {
     "government_effectiveness":    "GOV_WGI_GE.EST",
     "voice_accountability":        "GOV_WGI_VA.EST",
     "rule_of_law":                 "GOV_WGI_RL.EST",
+    # Internal displacement (IDMC, via the World Bank), 2008 onward
+    "idp_new_conflict":            "VC.IDP.NWCV",
+    "idp_new_disaster":            "VC.IDP.NWDS",
 }
+# Our World in Data republishes several peer-reviewed sources as clean CSVs
+OWID_CHARTS = {
+    "conflict": "deaths-in-armed-conflicts-by-type",   # UCDP organized-violence deaths, by country, 1989–
+    "religion": "most-common-religion",                # Pew Research Center, 2010 and 2020
+    "idp_stock": "internal-displacement",              # IDMC, people living in internal displacement
+}
+PEW_RELIGION = {
+    "Christians": "Christianity", "Muslims": "Islam", "Hindus": "Hinduism", "Buddhists": "Buddhism",
+    "Jews": "Judaism", "Religiously Unaffiliated": "Unaffiliated", "Other Religions": "Other",
+}
+# Abel & Cohen bilateral flow estimates (2025 release, built on UN DESA IMS 2024)
+ABEL_FLOWS_URL = "https://ndownloader.figshare.com/files/53235671"
+ABEL_ESTIMATE = "da_pb_closed"   # pseudo-Bayesian, closed demographic accounting
 # Stock-like levels: extrapolated to 2025 from recent growth when not yet published
 WB_LEVELS = {"gdp_per_capita", "gdp_pc_ppp", "population"}
 # Slow-moving institutional scores that start in 1996: back-filled to 1990/1995
@@ -263,47 +282,6 @@ def extrapolate_2025(df_long: pd.DataFrame) -> pd.DataFrame:
 # 2. WORLD BANK DATA
 # ══════════════════════════════════════════════════════════════════════════════
 
-def fetch_wb_indicator(indicator_code: str, indicator_name: str) -> pd.DataFrame:
-    """Fetch one World Bank indicator (all countries, 1985–2025)."""
-    records = []
-    page = 1
-    while True:
-        url = (
-            f"https://api.worldbank.org/v2/country/all/indicator/{indicator_code}"
-            f"?format=json&date=1985:2025&per_page=5000&page={page}"
-        )
-        data = None
-        for attempt in range(3):
-            try:
-                r = requests.get(url, timeout=API_TIMEOUT)
-                r.raise_for_status()
-                data = r.json()
-                break
-            except Exception as e:
-                print(f"    WB API note ({indicator_code} page {page}, attempt {attempt + 1}): {e}")
-                time.sleep(2 * (attempt + 1))
-        if data is None:
-            # A partial download would silently bias the panel; fail loudly instead.
-            raise RuntimeError(f"World Bank download failed for {indicator_code}")
-
-        if len(data) < 2 or not data[1]:
-            break
-        for item in data[1]:
-            if item.get("value") is not None and item.get("countryiso3code"):
-                records.append({
-                    "iso3": item["countryiso3code"],
-                    "year": int(item["date"]),
-                    indicator_name: float(item["value"]),
-                })
-        meta = data[0]
-        if page >= meta.get("pages", 1):
-            break
-        page += 1
-
-    df = pd.DataFrame(records)
-    return df
-
-
 def to_snapshots(annual: pd.DataFrame, col: str, level: bool = False) -> pd.DataFrame:
     """
     Collapse an annual (iso3, year, col) series onto the snapshot years.
@@ -470,19 +448,88 @@ def fetch_undp_education() -> pd.DataFrame:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# 4. UCDP CONFLICT
+# 4. CONFLICT (UCDP), RELIGION (PEW), INTERNAL DISPLACEMENT (IDMC), FLOWS (ABEL)
 # ══════════════════════════════════════════════════════════════════════════════
 
-def fetch_ucdp_conflict() -> pd.DataFrame:
-    """Load unified UCDP conflict intensity dataset."""
-    cache_path = os.path.join(CACHE_DIR, "ucdp_conflict.csv")
-    if os.path.exists(cache_path):
-        print(f"  [cache] Loading ucdp_conflict.csv")
-        df = pd.read_csv(cache_path)
-        df["conflict_intensity"] = pd.to_numeric(df["conflict_intensity"], errors="coerce").fillna(0.0)
-        return df
+def fetch_owid(slug: str) -> pd.DataFrame:
+    """Download an Our World in Data chart as CSV (cached in data/raw/cache/owid/)."""
+    cache_dir = os.path.join(CACHE_DIR, "owid")
+    os.makedirs(cache_dir, exist_ok=True)
+    path = os.path.join(cache_dir, f"{slug}.csv")
+    if not os.path.exists(path):
+        print(f"  Downloading OWID chart '{slug}'...")
+        url = f"https://ourworldindata.org/grapher/{slug}.csv?v=1&csvType=full&useColumnShortNames=true"
+        for attempt in range(3):
+            try:
+                r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (nodes-and-nations)"}, timeout=API_TIMEOUT * 2)
+                r.raise_for_status()
+                with open(path, "w") as f:
+                    f.write(r.text)
+                break
+            except Exception as e:
+                print(f"    OWID note ({slug}, attempt {attempt + 1}): {e}")
+                time.sleep(3 * (attempt + 1))
+        else:
+            raise RuntimeError(f"OWID download failed for {slug}")
+    d = pd.read_csv(path)
+    # Keep countries only (OWID region aggregates have codes starting OWID_ or none)
+    d = d[d["code"].notna() & ~d["code"].astype(str).str.startswith("OWID")]
+    return d.rename(columns={"code": "iso3"})
 
-    return load_conflict_long()
+
+def fetch_ucdp_conflict() -> pd.DataFrame:
+    """
+    UCDP deaths in organized violence (state-based, non-state and one-sided),
+    by country and year, collapsed onto the snapshot years. Countries absent
+    from UCDP had no recorded conflict deaths.
+    """
+    d = fetch_owid(OWID_CHARTS["conflict"])
+    death_cols = [c for c in d.columns if c.startswith("number_deaths")]
+    annual = d.assign(conflict_deaths=d[death_cols].fillna(0).sum(axis=1))[["iso3", "year", "conflict_deaths"]]
+    print(f"  UCDP conflict deaths: {annual['iso3'].nunique()} countries, {annual['year'].min()}–{annual['year'].max()}")
+    return to_snapshots(annual, "conflict_deaths")
+
+
+def fetch_pew_religion() -> pd.DataFrame:
+    """Most common religion per country from Pew Research Center (2010, 2020)."""
+    d = fetch_owid(OWID_CHARTS["religion"])
+    d["dominant_religion"] = d["most_popular_religion"].map(PEW_RELIGION).fillna("Other")
+    return d[["iso3", "year", "dominant_religion"]]
+
+
+def fetch_idmc_stock() -> pd.DataFrame:
+    """People living in internal displacement (conflict and disasters), IDMC."""
+    d = fetch_owid(OWID_CHARTS["idp_stock"])
+    annual = d.rename(columns={"total_displacement_rounded": "idp_stock_idmc"})[["iso3", "year", "idp_stock_idmc"]]
+    return to_snapshots(annual, "idp_stock_idmc")
+
+
+def fetch_abel_flows() -> pd.DataFrame:
+    """
+    Bilateral migration flows per five-year period (Abel & Cohen, 2025 release).
+    Stocks count people living abroad; flows count moves within each period, so
+    they show where migration is happening now rather than where it settled.
+    Writes data/processed/migration_flows.csv (flows of at least 10 people).
+    """
+    raw = os.path.join(CACHE_DIR, "abel_bilat_mig.csv")
+    if not os.path.exists(raw):
+        print("  Downloading Abel & Cohen bilateral flow estimates (~10 MB)...")
+        r = requests.get(ABEL_FLOWS_URL, timeout=300)
+        r.raise_for_status()
+        with open(raw, "wb") as f:
+            f.write(r.content)
+    d = pd.read_csv(raw)
+    d = d[(d["orig"] != d["dest"]) & (d[ABEL_ESTIMATE] >= 10)]
+    out = pd.DataFrame({
+        "period_start": d["year0"].astype(int),
+        "origin_iso3": d["orig"],
+        "dest_iso3": d["dest"],
+        "flow": d[ABEL_ESTIMATE].round().astype(int),
+    }).sort_values(["period_start", "flow"], ascending=[True, False])
+    out.to_csv(os.path.join(PROCESSED, "migration_flows.csv"), index=False)
+    print(f"  ✓ migration_flows.csv: {len(out):,} corridor-periods, "
+          f"{out['period_start'].min()}–{out['period_start'].max() + 5}")
+    return out
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -499,12 +546,15 @@ def build_factors_panel(
     cult_integration: pd.DataFrame = None,
     unhcr: pd.DataFrame = None,
     geography: pd.DataFrame = None,
+    pew_religion: pd.DataFrame = None,
+    idmc_stock: pd.DataFrame = None,
 ) -> pd.DataFrame:
     """Merge all supplementary datasets including religion & cultural integration into one cohesive country-year panel for 1990-2025."""
     panel = wb[wb["year"].isin(SNAPSHOT_YEARS)].copy()
 
     for df, label in [
-        (conflict, "conflict_intensity"),
+        (conflict, "conflict_deaths"),
+        (idmc_stock, "idp_stock_idmc"),
         (edu, "education_index"),
         (henley, "visa_openness_index"),
         (ndgain, "climate_vulnerability"),
@@ -525,6 +575,18 @@ def build_factors_panel(
         ]
         present_rel_cols = [c for c in rel_cols if c in religions.columns]
         panel = panel.merge(religions[present_rel_cols], on="iso3", how="left")
+        panel["religion_source"] = "modelled"
+
+    # Measured dominant religion (Pew 2010 for snapshots up to 2010, Pew 2020 after)
+    if pew_religion is not None and not pew_religion.empty:
+        pew = pew_religion.pivot(index="iso3", columns="year", values="dominant_religion")
+        pew_year = np.where(panel["year"] <= 2010, 2010, 2020)
+        measured = [pew.at[i, y] if (i in pew.index and y in pew.columns) else None
+                    for i, y in zip(panel["iso3"], pew_year)]
+        measured = pd.Series(measured, index=panel.index)
+        has = measured.notna()
+        panel.loc[has, "dominant_religion"] = measured[has]
+        panel.loc[has, "religion_source"] = "Pew Research Center"
 
     # Static geography (CEPII): landlocked flag and land area
     if geography is not None and not geography.empty:
@@ -532,17 +594,19 @@ def build_factors_panel(
 
     # Displacement and tourism as rates, so they compare across country sizes
     pop = panel["population"].where(panel["population"] > 0)
-    for col in ("refugees_abroad", "refugees_hosted", "idps"):
+    for col in ("refugees_abroad", "refugees_hosted", "idps", "idp_new_conflict", "idp_new_disaster", "idp_stock_idmc"):
         if col in panel.columns:
             panel[f"{col}_per_1k"] = panel[col] / pop * 1000
     if "tourism_arrivals" in panel.columns:
         panel["tourism_per_capita"] = panel["tourism_arrivals"] / pop
 
-    # Conflict intensity defaults to 0 for peaceful country-years
-    if "conflict_intensity" in panel.columns:
-        panel["conflict_intensity"] = panel["conflict_intensity"].fillna(0.0)
-    else:
-        panel["conflict_intensity"] = 0.0
+    # Conflict: UCDP deaths per 100,000 residents. conflict_intensity is its log1p,
+    # so a handful of mass-casualty wars do not dominate every model.
+    if "conflict_deaths" not in panel.columns:
+        panel["conflict_deaths"] = np.nan
+    panel["conflict_deaths"] = panel["conflict_deaths"].fillna(0.0)
+    panel["conflict_deaths_per_100k"] = panel["conflict_deaths"] / pop * 1e5
+    panel["conflict_intensity"] = np.log1p(panel["conflict_deaths_per_100k"].fillna(0.0))
 
     # Smooth forward/backward fills per country for bounded indices where country existed
     panel = panel.sort_values(["iso3", "year"]).reset_index(drop=True)
@@ -573,6 +637,8 @@ def build_factors_panel(
         "tourism_per_capita", "refugees_abroad", "refugees_hosted", "idps",
         "refugees_abroad_per_1k", "refugees_hosted_per_1k", "idps_per_1k",
         "landlocked", "area_km2",
+        "conflict_deaths", "conflict_deaths_per_100k", "idp_stock_idmc", "idp_stock_idmc_per_1k",
+        "idp_new_conflict_per_1k", "idp_new_disaster_per_1k", "religion_source",
     ]
     cols_present = [c for c in cols_order if c in panel.columns] + [c for c in panel.columns if c not in cols_order]
     panel = panel[cols_present]
@@ -604,8 +670,11 @@ def main():
     print("\n[2/8] World Bank data...")
     wb = fetch_all_worldbank()
 
-    print("\n[3/8] UCDP conflict data...")
+    print("\n[3/8] UCDP conflict deaths, Pew religion, IDMC displacement, Abel & Cohen flows...")
     conflict = fetch_ucdp_conflict()
+    pew_religion = fetch_pew_religion()
+    idmc_stock = fetch_idmc_stock()
+    fetch_abel_flows()
 
     print("\n[4/8] UNDP Education Index...")
     edu = fetch_undp_education()
@@ -626,7 +695,7 @@ def main():
 
     print("\n[8/8] Building unified multi-dimensional factors panel...")
     factors = build_factors_panel(wb, conflict, edu, henley, ndgain, religions, cult_integration,
-                                  unhcr, geography)
+                                  unhcr, geography, pew_religion, idmc_stock)
     
     out_fac = os.path.join(PROCESSED, "factors_panel.csv")
     out_fac_enrich = os.path.join(PROCESSED, "factors_panel_enriched.csv")

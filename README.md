@@ -1,8 +1,9 @@
 # Nodes & Nations
 
-**Migration intelligence: forecast where people displaced by a crisis will go,
-find the corridors that are larger or smaller than they should be, and explore
-the global migration network, 1990–2025.**
+**Migration intelligence for decisions: plan for refugee arrivals, see next
+year's displacement risks, find labour-mobility partners, cut the cost of
+sending money home and size diaspora markets, with open data and published
+back-tests.**
 
 [![CI](https://github.com/Lazypilottt/Nodes_And_Nations/actions/workflows/ci.yml/badge.svg)](https://github.com/Lazypilottt/Nodes_And_Nations/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -12,12 +13,20 @@ the global migration network, 1990–2025.**
 | Who | Question | Where |
 | --- | --- | --- |
 | Humanitarian agencies, host governments, donors | A crisis has started. Where will displaced people go, and which countries will be under the most pressure? What changes if a neighbour closes its border? | **Displacement planner**: a forecast fitted on 25 years of UNHCR data and back-tested on seven real crises |
-| Labour-mobility, diaspora and consular policy teams | Which corridors are far smaller than geography and ties predict (barriers worth negotiating away), and which are far larger (where services and integration support matter most)? | **Flows & gaps** |
-| Analysts, journalists, students | What does migration look like for one country, how does it compare with its peers, and how exposed is it to displacement crises? | **Country brief**, with shareable links and CSV / PDF export |
+| The same teams, a year ahead | Which countries are likely to see a surge of people fleeing across borders next year, and which hosts should prepare? | **Early warning**: an open, back-tested counterpart to the Danish Refugee Council's Foresight model, chained to the destination forecast |
+| Labour ministries, employers, recruiters | We need workers, or we have them: which partner countries fit best, and where would recruiting harm the partner's health system? | **Labour partners**: workforce projections to 2050, diaspora, visa access and governance, with adjustable weights and WHO safeguard flags |
+| Regulators, remittance firms, banks, consumer brands | What does sending money home cost, where do fees bite hardest, and how big and fast-growing is each diaspora market? | **Remittances & markets**: corridor-level remittance and fee estimates, a cost calculator and a diaspora market sizer |
+| Labour-mobility, diaspora and consular policy teams | Which corridors are far smaller than geography and ties predict, and which are far larger? | **Flows & gaps** |
+| Analysts, journalists, students | What does migration look like for one country, and how exposed is it to displacement, labour and remittance pressures? | **Country brief**, with shareable links and CSV / PDF export |
+| Anyone checking the numbers | Where does each number come from, how reliable is it, and how complete? | **Data & sources**: provider, reliability tier, licence, freshness and coverage, plus downloads |
 
 <p align="center">
+  <img src="Graphs/21_labour_outlook.png" alt="Largest declines and gains in working-age population, 2025–2035" width="49%">
+  <img src="Graphs/22_remittance_fees.png" alt="Largest remittance corridors by estimated fees" width="49%">
+</p>
+<p align="center">
   <img src="Graphs/18_displacement_backtest.png" alt="Back-test of the displacement forecast on seven crises" width="49%">
-  <img src="Graphs/19_corridor_gaps.png" alt="Corridors far larger or smaller than a gravity model predicts" width="49%">
+  <img src="Graphs/20_early_warning.png" alt="Early-warning forecast of new cross-border displacement" width="49%">
 </p>
 
 ## How it works
@@ -27,24 +36,65 @@ stock as weighted, directed edges. Using 35 years of UN DESA data, it builds
 eight network snapshots, measures which countries act as hubs and bridges,
 detects regional migration blocs and how they shift over time, and asks what
 high-immigration and high-emigration countries have in common across 34
-measured factors. It estimates a structural gravity model (PPML) of what makes
-a corridor large, flags corridors far from that model, trains a model that
-predicts corridor size, and fits a destination-choice model on 25 years of
-UNHCR data to forecast where people displaced by a crisis will go. An
-interactive dashboard puts all of it on a map.
+measured factors. On top of that analysis sit the decision tools: a PPML
+destination-choice model fitted on UNHCR data, an early-warning model of next
+year's displacement, labour-partnership scores built from World Bank
+projections and partner-country signals, and corridor-level remittance and fee
+estimates. An interactive dashboard puts all of it in front of the people who
+have to decide.
 
 ---
 
 ## Key findings
 
+### Labour markets
+
+- **74 countries lose 101 million working-age people by 2035; 140 add 523
+  million** (World Bank projections). China (−58M), Japan, Germany, Korea and
+  Italy shrink most; India (+90M), Nigeria, Pakistan, Ethiopia and DR Congo grow
+  most.
+- **The partner rankings resemble real programmes.** With the default weights
+  and eligibility (spare labour, no active war, workable institutions, a real
+  income gap), Japan's top partners are India, Indonesia, Uzbekistan and the
+  Philippines, close to its Specified Skilled Worker partner list; Korea's are
+  the Philippines, Uzbekistan, Mongolia, Nepal and Indonesia, largely its
+  Employment Permit System partners; Germany's are India, Kazakhstan, Morocco
+  and Turkey.
+- **The existing diaspora is the best predictor of a working corridor.** For
+  194 destinations, the diaspora alone ranks the origins of actual 2015–2020
+  arrivals with a median rank correlation of 0.70; visa access and the income
+  gap add nothing on their own. The default score (0.52, with 60% of the actual
+  top ten in its top ten) deliberately also rewards labour supply and
+  readiness, which past flows do not reflect.
+- **52 countries meet WHO's health-worker safeguard criteria** when they are
+  applied to World Bank data (WHO's official 2023 list has 55). The tool flags
+  them and can exclude them for health-worker recruitment.
+
+### Remittances and diaspora markets
+
+- **Migrants sent about $680 billion to low- and middle-income countries in
+  2024**, in line with the World Bank's reported total. Allocated to 5,116
+  corridors, the largest are United States → Mexico ($67bn), United States →
+  India ($30bn) and UAE → India ($28bn).
+- **Families lose $21–44 billion a year to fees**: $21bn at the World Bank's
+  country-average costs (about 3%), $44bn at the global average for a $200
+  transfer (6.49% in Q1 2025). Bringing costs down to the UN target of 3% would
+  save them $2–24 billion a year.
+- **The biggest savings are in expensive corridors**, not the largest ones:
+  Russia → Tajikistan (5.2%), Saudi Arabia → Bangladesh, United States →
+  Nigeria and Saudi Arabia → Egypt.
+- **The corridor estimates are consistent with what countries report**: the
+  implied total each host country pays out matches its reported outflows with
+  a log correlation of 0.80 across 152 countries.
+
 ### Displacement forecasting
 
 - **The forecast beats the obvious rules of thumb.** Trained only on years
   before each crisis began, the model assigns on average **52%** of displaced
-  people to the right destination countries (3.7 of the actual top five),
+  people to the right destination countries (3.9 of the actual top five),
   against 45% for "people follow the existing diaspora" and 23% for "people go
   to the nearest countries". It does best for Afghanistan (74%), Sudan (64%)
-  and Ukraine (56%), and worst for Syria (37%): Turkey's open-door policy drew
+  and Ukraine (57%), and worst for Syria (37%): Turkey's open-door policy drew
   half of all Syrian refugees, but few Syrians lived there before 2012, so the
   forecast gave it 4%. Policy shifts like that are what the planner's
   closed/open border controls are for.
@@ -54,6 +104,22 @@ interactive dashboard puts all of it on a map.
   hosting refugees attract more. A destination's income has no significant
   effect (p = 0.70); it matters only modestly once a crisis is under way and
   earlier destinations are known (p = 0.03).
+
+### Early warning
+
+- **Surges are predictable; exact volumes much less so.** In a rolling
+  back-test (forecasting each year 2013–2024 from earlier data only), the
+  surge classifier separates countries that will see 50,000+ newly displaced
+  from those that will not with an AUC of **0.95**, against 0.88 for "same as
+  last year". For countries not already in a surge the gap is wider (0.93 vs
+  0.79). Next year's *volume* is harder: the forecast ranks origins better
+  than persistence (Spearman 0.60 vs 0.55) but picks the ten largest
+  increases no better (50% vs 52%). A 15-country watchlist caught 18 of 48
+  surges that started from calm; persistence caught 19.
+- **For 2025** the model forecasts about 2.6 million people newly displaced
+  across borders, led by Sudan (~1 million), Venezuela, DR Congo, Burkina Faso,
+  Somalia and Mali. Routed through the destination model, Chad, South Sudan,
+  Egypt and Uganda face the largest expected arrivals relative to their size.
 
 ### Corridor gaps
 
@@ -83,8 +149,11 @@ interactive dashboard puts all of it on a map.
 - **Size and income dominate.** In pooled OLS with country-clustered standard
   errors, log population and log GDP per capita are the strongest predictors of
   immigrant stock, and climate vulnerability has a significant negative effect.
-  Population, GDP and conflict alone explain R² ≈ 0.69 of immigrant stock and
-  0.77 of emigrant stock.
+  With measured UCDP conflict deaths, conflict is linked to larger emigrant
+  stocks (p < 0.001) and, more weakly, larger immigrant stocks (p = 0.03),
+  which is consistent with refugees hosted next door. Population, GDP and
+  conflict alone explain R² ≈ 0.70 of immigrant stock and 0.76 of emigrant
+  stock.
 - **Modelled cultural indices add little.** Adding the integration-policy and
   cultural-openness indices does not significantly improve the inflow model
   (see the [data caveats](#data-sources--licensing)).
@@ -124,9 +193,12 @@ fixed. They describe what goes together, not what causes what.
   [Clemens (2020)](https://docs.iza.org/dp13614.pdf) and his critics.
 - **Better data, better predictions.** Adding CEPII geography and the World
   Bank, governance and UNHCR indicators lifts the corridor model's held-out R²
-  from 0.72 to 0.83, and it no longer uses any modelled index. Eight classic
+  from 0.73 to 0.83, and it no longer uses any modelled index. Eight classic
   gravity variables alone (0.75) beat the original 31 features.
 
+<p align="center">
+  <img src="Graphs/19_corridor_gaps.png" alt="Corridors far larger or smaller than a gravity model predicts" width="60%">
+</p>
 <p align="center">
   <img src="Graphs/05_corridor_map_2025.png" alt="Map of the 30 largest migration corridors in 2025" width="85%">
 </p>
@@ -153,15 +225,16 @@ pipeline outputs with `python scripts/make_figures.py`.
 api/            FastAPI service for the corridor-size model
 dashboard/      Next.js dashboard (see dashboard/README.md)
 data/
-  raw/          Source datasets (UN DESA, CEPII GeoDist, ND-GAIN, Henley, UCDP, modelled indices)
+  raw/          Source datasets (UN DESA, CEPII GeoDist, ND-GAIN, Henley, modelled indices) and API caches
     build_geography.py  Converts CEPII GeoDist to the UN DESA country codes
-  processed/    Cleaned long-format migration table and country-year factors panel
+  processed/    Cleaned migration stock and flow tables, country-year factors panel
   exports/      Analysis outputs consumed by the dashboard
   loader.py     Shared paths and loaders
+  worldbank.py  World Bank API access with retries and caching
   features.py   Dyad feature engineering shared by training and the API
-  gravity.py    PPML and OLS gravity estimators with two-way fixed effects
+  gravity.py    PPML and OLS gravity estimators with fixed effects
 models/         Trained edge-weight model
-notebooks/      Pipeline steps 01–09 (plain Python scripts)
+notebooks/      Pipeline steps 01–13 (plain Python scripts)
 scripts/
   build_pipeline.py   Runs every pipeline step in order
   make_figures.py     Regenerates the figures in Graphs/
@@ -199,7 +272,7 @@ Each step is a standalone script in `notebooks/` and can be run on its own.
 
 | Step | Script | What it does |
 | --- | --- | --- |
-| 01 | `01_data_collection_cleaning.py` | Parses the UN DESA origin–destination matrix (both sexes), extrapolates 2025, and builds a country-year panel of covariates: 26 World Bank indicators (economy, demography, connectivity, safety, and the Worldwide Governance Indicators), UNHCR refugee and IDP stocks, UNDP education, UCDP conflict, Henley visa openness, ND-GAIN climate vulnerability, CEPII landlocked status and area, and the modelled religion and integration indices. Each snapshot takes that year's value, or the mean of values within ±2 years. API responses are cached in `data/raw/cache/`. |
+| 01 | `01_data_collection_cleaning.py` | Parses the UN DESA origin–destination matrix (both sexes), extrapolates 2025, and builds a country-year panel of covariates: 28 World Bank indicators (economy, demography, connectivity, safety, the Worldwide Governance Indicators and IDMC internal displacement), UNHCR refugee and IDP stocks, UCDP conflict deaths, Pew's most common religion, IDMC's displaced population, UNDP education, Henley visa openness, ND-GAIN climate vulnerability, CEPII landlocked status and area, and the modelled integration indices. Also writes Abel & Cohen's five-year bilateral flows. Each snapshot takes that year's value, or the mean of values within ±2 years. API responses are cached in `data/raw/cache/`. |
 | 02 | `02_network_construction_centrality.py` | Builds one weighted directed graph per snapshot year and computes degree, strength, betweenness and weighted PageRank, plus network-level summaries. |
 | 03 | `03_community_detection.py` | Runs Louvain, Leiden and Girvan–Newman, compares them (NMI/ARI), aligns communities across years with Hungarian matching, and measures temporal drift (Jaccard) and boundary nodes. |
 | 04 | `04_regression_analysis.py` | Fits baseline, full, cultural-gravity and development OLS models for log immigrant and emigrant stock (pooled with country-clustered SEs, and year by year), with VIF diagnostics. |
@@ -208,6 +281,10 @@ Each step is a standalone script in `notebooks/` and can be run on its own.
 | 07 | `07_migration_drivers.py` | Correlates 34 factors with immigration and emigration rates (raw and holding income and size fixed, with bootstrap CIs), profiles the top and bottom fifth of countries, tests the migration hump, and estimates PPML gravity for every snapshot. |
 | 08 | `08_displacement_forecast.py` | Downloads UNHCR origin × host displacement data (2000–2024), fits two PPML destination-choice models with origin × year fixed effects (geography, diaspora and host attributes; plus last year's destinations) and averages them, back-tests on seven crises against two baselines, and writes forecast shares for every origin. |
 | 09 | `09_corridor_potential.py` | Fits PPML gravity with origin and destination fixed effects to all country pairs in 2020 and flags corridors at least 4× larger or smaller than expected. |
+| 10 | `10_displacement_early_warning.py` | Forecasts next year's new cross-border displacement per origin (volume: Poisson gradient boosting averaged with persistence; surge ≥ 50,000: classifier) from UCDP, IDMC, governance, economic and displacement-history features; rolling back-test 2013–2024; host outlook via step 08's shares. |
+| 11 | `11_labour_mobility.py` | Builds each country's labour outlook from World Bank projections to 2050 (labour need, demand, supply and partner readiness; WHO health-worker safeguard criteria; active conflict) and partnership signals for every country pair (diaspora, short-stay visa access, language, distance, income gap, untapped corridor), validated against 2015–2020 flows. |
+| 12 | `12_remittance_markets.py` | Allocates each country's reported remittance inflow to corridors (migrants × host income per head), estimates the cost of sending, fees paid and savings at the 3% target, and records diaspora size and growth; validated against reported outflows. |
+| 13 | `13_data_catalog.py` | Writes `data_catalog.json`: every source's provider, reliability tier, licence, files, freshness and coverage by variable and year. |
 
 ### Main outputs (`data/exports/`)
 
@@ -229,9 +306,18 @@ Each step is a standalone script in `notebooks/` and can be run on its own.
 | `displacement_backtest.csv`, `displacement_backtest_shares.csv` | crisis × method | Back-test accuracy (model vs diaspora-only vs nearest-country) and predicted vs actual shares |
 | `displacement_model.csv`, `displacement_meta.json` | model × term | Destination-choice coefficients and run metadata |
 | `corridor_potential.csv` | corridor | Actual vs expected 2020 stock, ratio and gap |
+| `early_warning_forecast.csv`, `early_warning_history.csv` | origin | Next-year forecast (volume, surge probability) and recent history |
+| `early_warning_backtest.csv`, `early_warning_importance.csv`, `early_warning_meta.json` | year × method | Rolling back-test vs persistence, surge AUC, leading indicators |
+| `host_outlook.csv` | destination | Expected new arrivals, per 1,000 residents, main origins |
+| `labour_outlook.csv`, `labour_projection_series.csv` | country | Working-age projections, need, demand, supply and readiness indices, safeguard and conflict flags |
+| `labour_pairs.csv`, `labour_top_pairs.csv`, `labour_meta.json` | country pair | Partnership signals for every pair, top partnerships and validation |
+| `diaspora_markets.csv` | corridor | Migrants 2015/2020/2024, growth, estimated remittances, cost, fees and savings at 3% |
+| `remittance_countries.csv`, `remittance_meta.json` | country | Remittances received and paid, costs, fees; totals, fee range and validation |
+| `data_catalog.json` | source | Provenance, reliability tier, licence and coverage |
 
 The complete corridor table (all ~9,000 corridors per year) is
-`data/processed/migration_long.csv`.
+`data/processed/migration_long.csv`; five-year flows (Abel & Cohen) are in
+`data/processed/migration_flows.csv`.
 
 ## Corridor-size prediction API
 
@@ -254,7 +340,7 @@ The model is a histogram gradient-boosting regressor over 83 origin,
 destination and dyadic features: size and income, CEPII distance and ties,
 development, governance and displacement indicators, and each endpoint's
 diaspora in the previous snapshot. On corridors it never saw during training it
-reaches **R² ≈ 0.83** on log stock, up from 0.72 for the first version; trained
+reaches **R² ≈ 0.83** on log stock, up from 0.73 for the first version; trained
 on 1990–2015 it predicts 2020 with R² ≈ 0.86 (see
 `data/exports/edge_model_metrics.json` and `edge_model_ablation.csv`). Because
 the split is grouped by corridor, this measures generalisation to new country
@@ -263,37 +349,46 @@ uses measured data only.
 
 ## Dashboard
 
-See [dashboard/README.md](dashboard/README.md). Eight views: an animated
-corridor map; the **displacement planner** (forecast, closed borders, pressure
-on each host, back-test evidence); **country briefs**; **flows & gaps** (a
-chord diagram of migration between regions, regional trends and the corridor
-gap explorer); migration drivers; network structure; distributions; and a
-two-country comparator. Light and dark themes follow the system setting, the
-URL records the view, year and country so any screen can be shared, and motion
-is reduced when the operating system asks for it.
+See [dashboard/README.md](dashboard/README.md). It opens on the problems it
+solves, with the decision tools up front: **displacement planner**, **early
+warning**, **labour partners**, **remittances & markets** and **country
+briefs**. The research views (migration map, flows & gaps, drivers, network,
+distributions, comparison, data & sources) sit under *Explore*. Light and dark
+themes follow the system setting, the URL records the view, year and country
+so any screen can be shared, and motion is reduced when the operating system
+asks for it.
 
 ## Data sources & licensing
 
 | Data | Source | Notes |
 | --- | --- | --- |
 | Bilateral migrant stock | [UN DESA, International Migrant Stock 2024](https://www.un.org/development/desa/pd/content/international-migrant-stock) | Both sexes, mid-year, 1990–2024. 2025 extrapolated. |
+| Five-year bilateral migration flows | [Abel & Cohen](https://figshare.com/articles/dataset/7731233) (figshare, 2025 release) | CC BY 4.0. Estimated from successive UN DESA stocks; pseudo-Bayesian closed demographic accounting (`da_pb_closed`). |
 | GDP, population, labour, demography, connectivity, homicide (23 indicators) | [World Bank WDI](https://data.worldbank.org/) (API) | CC BY 4.0. Codes listed in `WB_INDICATORS` in step 01. |
+| Working-age population and old-age dependency to 2050 | [World Bank Population estimates and projections](https://databank.worldbank.org/source/population-estimates-and-projections) (API, source 40) | CC BY 4.0. Based on UN World Population Prospects. |
+| Remittances received and paid; average cost of sending $200 | [World Bank WDI](https://data.worldbank.org/) and [Remittance Prices Worldwide](https://remittanceprices.worldbank.org/) | CC BY 4.0. Country-level costs 2016–2023; corridor volumes and fees are estimated by this project. |
+| Physicians, nurses and midwives; UHC service coverage index | World Bank WDI and Health Nutrition and Population Statistics (from [WHO](https://www.who.int/data/gho)) | Used to apply WHO's health-worker safeguard criteria. |
+| Short-stay visa requirements | [Passport Index dataset](https://github.com/ilyankou/passport-index-dataset) | MIT. A proxy for openness between countries, not a right to work. |
 | Political stability, government effectiveness, voice & accountability, rule of law | [Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators) (World Bank API) | 1996 onward; back-filled to 1990 and 1995. |
 | Refugees, asylum seekers, internally displaced | [UNHCR Refugee Data Finder](https://www.unhcr.org/refugee-statistics/) (API) | By country of origin and of asylum, and origin × host pairs for 2000–2024 (refugees + asylum seekers + others in need of international protection). |
+| Internal displacement | [IDMC](https://www.internal-displacement.org/database) via the World Bank API and [Our World in Data](https://ourworldindata.org/grapher/internal-displacement) | New displacements by conflict and by disasters (2008–2023); people living in displacement (2019 onward). |
+| Conflict deaths | [UCDP](https://ucdp.uu.se/) via [Our World in Data](https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-type) | Deaths in state-based, non-state and one-sided violence, 1989 onward (latest year preliminary). `conflict_intensity` = log(1 + deaths per 100,000). |
+| Most common religion | [Pew Research Center](https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/) via [Our World in Data](https://ourworldindata.org/grapher/most-common-religion) | 2010 and 2020. Measured for 89% of countries; the rest fall back to the modelled profile and are marked `religion_source = modelled`. |
 | Distance, contiguity, common language, colonial ties, landlocked, area | [CEPII GeoDist](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=6) (Mayer & Zignago, 2011) | 2004 vintage, mapped to current codes by `data/raw/build_geography.py`. |
 | Education index | UNDP Human Development Reports | |
-| Conflict intensity | UCDP/PRIO Armed Conflict Dataset | |
 | Visa openness | Henley Passport Index | |
 | Climate vulnerability | ND-GAIN Country Index | |
-| Religion profile | **Modelled** — `data/raw/generate_cultural_datasets.py` | Regional baselines with exact figures for about 30 countries, informed by Pew Research. |
+| Religion shares (Christian %, Muslim %, …) and diversity | **Modelled** — `data/raw/generate_cultural_datasets.py` | Regional baselines with exact figures for about 30 countries. Only the most common religion is measured (Pew, above). |
 | Integration & cultural-openness indices | **Modelled** — `data/raw/generate_cultural_datasets.py` | MIPEX-*style* scores from regional archetypes plus a linear time trend. Not official MIPEX data. |
 
-> **Caveat.** The religion and integration indices are synthetic approximations
-> built for this project, not measured data. Treat any result that depends on
+> **Caveat.** The integration, cultural-openness and religion-share indices are
+> synthetic approximations built for this project, not measured data. The
+> served prediction models and the decision tools do not use them, and the
+> Data & sources view marks them as modelled. Treat any result that depends on
 > them (cultural-gravity regressions, the religion/integration breakdowns, the
-> kinship and integration options in the planner's what-if engine) as illustrative.
-> Replacing them with sourced data is the most valuable contribution you could
-> make; see [CONTRIBUTING.md](CONTRIBUTING.md).
+> kinship and integration options in the planner's what-if engine) as
+> illustrative. Replacing them with sourced data is the most valuable
+> contribution you could make; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The source code is released under the [MIT License](LICENSE). Third-party
 datasets in `data/raw/` remain subject to their providers' terms; cite the
@@ -302,7 +397,8 @@ original sources when reusing them.
 ## Limitations
 
 - Migrant **stock** is not **flow**: a corridor's value counts people living
-  abroad at a point in time, not movements in a period.
+  abroad at a point in time, not movements in a period. Five-year flows are
+  estimates derived from those stocks.
 - 2025 values are a one-year geometric extrapolation from 2024 and are marked
   `is_extrapolated` in `migration_long.csv`.
 - Girvan–Newman runs on a reduced subgraph (edges covering 80% of total
@@ -314,6 +410,21 @@ original sources when reusing them.
   border closure or a destination that is itself the threat: the planner's
   "closed borders" control exists for that (for example, closing China in a
   Taiwan scenario).
+- The early warning forecasts *cross-border* displacement only; internal
+  displacement enters as a warning signal, not a target. Volumes are hard to
+  forecast a year ahead and "same as last year" remains a strong benchmark;
+  treat the surge probability as the main signal.
+- The labour-partnership scores are decision support, not a verdict. They work
+  at country level (no occupations or skills), visa access is for short stays
+  rather than work, and the health-worker flag applies WHO's published
+  criteria to World Bank data; check WHO's current official list before
+  recruiting health workers.
+- Corridor remittances and fees are estimates. The allocation follows the
+  World Bank/KNOMAD method and matches reported outflows well, but corridor
+  prices are not published openly: the World Bank's country-average costs are
+  lower than its headline global average, so fees are shown as a range.
+  Inflows to high-income countries also include cross-border workers' wages,
+  so headline figures cover low- and middle-income receivers.
 - The "what-if scenario" engine in the planner is hand-tuned and not
   validated; its borders, languages and colonial ties are measured (CEPII) and
   weighted by the PPML estimates, but the scenario weights are not.
@@ -338,17 +449,36 @@ This project sits next to a substantial literature and a few public tools:
   Bank 1960–2000 matrices; this project uses UN DESA 1990–2024.
 - **Flows rather than stocks.** [Abel & Cohen](https://figshare.com/articles/dataset/7731233)
   estimate bilateral *flows* from successive stock tables (updated in 2025 for
-  the 2024 UN DESA release). They would be the natural next input for
-  modelling movement rather than accumulated stock.
+  the 2024 UN DESA release). This project includes them alongside stocks.
+- **Displacement forecasting.** The Danish Refugee Council's
+  [Foresight model](https://centre.humdata.org/reviewing-the-danish-refugee-councils-foresight-model/)
+  forecasts total forced displacement one to three years ahead for about 27
+  countries and informs its annual Global Displacement Forecast. This
+  project's early warning is smaller in scope (cross-border only, one year
+  ahead) but open, back-tested in public, covers every origin, and adds where
+  people are likely to go and which hosts should prepare.
+- **Remittance prices and flows.** The World Bank's
+  [Remittance Prices Worldwide](https://remittanceprices.worldbank.org/)
+  tracks provider prices by corridor, and the World Bank/KNOMAD bilateral
+  remittance matrix allocates inflows across corridors with the method used
+  here. This project combines the two into corridor-level fee estimates with a
+  public validation.
+- **Ethical recruitment.** WHO's
+  [Health Workforce Support and Safeguards List](https://www.who.int/publications/i/item/9789240069787)
+  names countries from which health workers should not be actively recruited;
+  the labour tool applies its criteria.
 - **Gravity models of migration.** PPML with origin and destination fixed
   effects is the standard estimator
   ([Beine, Bertoli & Fernández-Huertas Moraga, 2016](https://e-archivo.uc3m.es/entities/publication/c38a573d-2fb4-42f4-8cfe-c91119769c76));
   `data/gravity.py` implements it without dummy matrices and is tested
   against statsmodels.
-- **Dashboards.** The IOM [Migration Data Portal](https://www.migrationdataportal.org/)
-  and UN DESA publish country-level views. What this project adds is the
-  network layer (centrality, communities and their drift), the driver
-  analysis, and a corridor-level predictive model in one open pipeline.
+- **Data portals.** The IOM [Migration Data Portal](https://www.migrationdataportal.org/),
+  UNHCR's Refugee Data Finder and IDMC's
+  [Global Internal Displacement Database](https://www.internal-displacement.org/database)
+  publish country-level statistics, several of which feed this project. What
+  it adds is a decision layer on top: forecasts and partnership scores shown
+  next to their back-tests, corridor-level remittance estimates, and the
+  network analysis behind them, in one open pipeline.
 
 ## Contributing
 

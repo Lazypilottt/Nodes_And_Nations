@@ -1,0 +1,18 @@
+feature,label,importance
+log_displaced,Displaced abroad (log),0.006760948071494899
+log_idp_disaster,"New internal displacement, disasters (log)",0.0018599820156857572
+log_inflation,Inflation (log),0.0006809034473141739
+displaced_growth,Growth in displaced abroad,0.0004856726566294212
+political_stability,Political stability,0.00033852826759122044
+government_effectiveness,Government effectiveness,7.405305853558364e-05
+youth_share,Population under 15,4.520121754769679e-05
+gdp_growth,GDP growth,9.617280329288214e-06
+log_gdp_ppp,"GDP per capita, PPP (log)",4.808640164633004e-06
+log_idp_conflict,"New internal displacement, conflict (log)",9.617280329665689e-07
+log_new,Newly displaced this year (log),9.6172803292216e-07
+log_pop,Population (log),2.2204460492503132e-17
+log_neighbour_deaths,Conflict deaths in neighbouring countries (log),0.0
+deaths_per_100k,"Conflict deaths per 100,000",0.0
+deaths_change,Change in conflict deaths (log),0.0
+log_deaths,Conflict deaths (log),0.0
+displaced_per_1k,"Displaced abroad per 1,000",0.0

@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { COUNTRY_GEO_MAP, getCountryGeo, projectLatLng } from '../lib/countryGeo';
 import { WORLD_COUNTRIES_SVG } from '../lib/worldGeoSvg';
 import {
-  ACCENT, RELIGION_COLORS, STRAIN_COLORS, categorical, fmtCompact, fmtNum, sequential,
+  ACCENT, RELIGION_COLORS, STRAIN_COLORS, categorical, divergingColor, fmtCompact, fmtNum, riskColor, sequential,
   type StrainLevel,
 } from '../lib/theme';
 import { usePalette } from '../lib/themeContext';
@@ -31,6 +31,18 @@ interface Props {
   simulation?: SimulationOverlay | null;
   /** Countries shown as closed (displacement planner) */
   closed?: string[];
+  /**
+   * Values for the 'risk' layer, with a tooltip formatter. Palettes: 'risk' (red,
+   * 0–1), 'sequential' (blue, 0–1) or 'diverging' (blue −1 … orange +1).
+   */
+  risk?: {
+    values: Record<string, number>;
+    label: string;
+    format: (v: number, iso3: string) => string;
+    palette?: 'risk' | 'sequential' | 'diverging';
+    legendLow?: string;
+    legendHigh?: string;
+  };
   className?: string;
 }
 
@@ -91,7 +103,7 @@ const CountryLayer = React.memo(function CountryLayer({
   );
 });
 
-export default function WorldMap({ mode, nodes, arcs, selected, onSelect, simulation, closed, className = 'h-[460px]' }: Props) {
+export default function WorldMap({ mode, nodes, arcs, selected, onSelect, simulation, closed, risk, className = 'h-[460px]' }: Props) {
   const palette = usePalette();
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -193,8 +205,12 @@ export default function WorldMap({ mode, nodes, arcs, selected, onSelect, simula
     } else if (mode === 'religion') {
       for (const n of Object.values(nodes)) {
         const c = n.dominant_religion ? RELIGION_COLORS[n.dominant_religion] : undefined;
-        if (c) out[n.iso3] = { fill: c, opacity: 0.85 };
+        // Measured (Pew) countries are solid; the few modelled fallbacks are faded
+        if (c) out[n.iso3] = { fill: c, opacity: n.religion_source === 'modelled' ? 0.35 : 0.85 };
       }
+    } else if (mode === 'risk' && risk) {
+      const paint = risk.palette === 'diverging' ? divergingColor : risk.palette === 'sequential' ? sequential : riskColor;
+      for (const [iso, v] of Object.entries(risk.values)) out[iso] = { fill: paint(v) };
     } else if (mode === 'simulation' && simulation) {
       for (const [iso, r] of Object.entries(simulation.recipients)) {
         out[iso] = { fill: STRAIN_COLORS[r.level], opacity: 0.7 };
@@ -204,7 +220,7 @@ export default function WorldMap({ mode, nodes, arcs, selected, onSelect, simula
     for (const iso of closed ?? []) out[iso] = { fill: CLOSED, opacity: 0.85 };
     if (selected && mode === 'corridors') out[selected] = { fill: ACCENT };
     return out;
-  }, [mode, nodes, simulation, selected, closed]);
+  }, [mode, nodes, simulation, selected, closed, risk]);
 
   // ── Arcs ──────────────────────────────────────────────────────────────────
   const arcPaths = useMemo(() => {
@@ -349,7 +365,7 @@ export default function WorldMap({ mode, nodes, arcs, selected, onSelect, simula
         Drag to pan · ⌘/Ctrl + scroll to zoom
       </div>
 
-      <Legend mode={mode} nodes={nodes} />
+      <Legend mode={mode} nodes={nodes} risk={risk} />
 
       {hoverInfo && (
         <div
@@ -366,7 +382,13 @@ export default function WorldMap({ mode, nodes, arcs, selected, onSelect, simula
           {closed?.includes(hover!.iso3) ? (
             <div className="text-zinc-500">Border closed in this scenario</div>
           ) : (
-            <TooltipBody mode={mode} iso3={hover!.iso3} node={hoverInfo.node} simulation={simulation} />
+            mode === 'risk' && risk ? (
+              <div className="text-zinc-600">
+                {risk.label}: <span className="font-medium text-zinc-900">{risk.values[hover!.iso3] != null ? risk.format(risk.values[hover!.iso3], hover!.iso3) : '—'}</span>
+              </div>
+            ) : (
+              <TooltipBody mode={mode} iso3={hover!.iso3} node={hoverInfo.node} simulation={simulation} />
+            )
           )}
         </div>
       )}
@@ -417,7 +439,12 @@ function TooltipBody({
     case 'communities':
       return <div className="max-w-[220px] whitespace-normal text-zinc-600">{node.community_label ?? '—'}</div>;
     case 'religion':
-      return <Row k="Dominant religion" v={node.dominant_religion ?? '—'} />;
+      return (
+        <>
+          <Row k="Most common religion" v={node.dominant_religion ?? '—'} />
+          <Row k="Source" v={node.religion_source === 'modelled' ? 'Modelled estimate' : node.religion_source ?? '—'} />
+        </>
+      );
     default:
       return (
         <>
@@ -428,7 +455,7 @@ function TooltipBody({
   }
 }
 
-function Legend({ mode, nodes }: { mode: MapMode; nodes: Record<string, NodeRow> }) {
+function Legend({ mode, nodes, risk }: { mode: MapMode; nodes: Record<string, NodeRow>; risk?: Props['risk'] }) {
   const communities = useMemo(() => {
     if (mode !== 'communities') return [];
     const seen = new Map<number, string>();
@@ -461,6 +488,23 @@ function Legend({ mode, nodes }: { mode: MapMode; nodes: Record<string, NodeRow>
             <span className="truncate">{label || `Cluster ${id}`}</span>
           </span>
         ))}
+      </div>
+    );
+  } else if (mode === 'risk') {
+    const stops =
+      risk?.palette === 'diverging'
+        ? [divergingColor(-1), divergingColor(0), divergingColor(1)]
+        : risk?.palette === 'sequential'
+          ? [sequential(0), sequential(0.5), sequential(1)]
+          : [riskColor(0), riskColor(0.5), riskColor(1)];
+    body = (
+      <div className="w-48">
+        <div className="h-1.5 rounded-full" style={{ background: `linear-gradient(to right, ${stops.join(', ')})` }} />
+        <div className="mt-1 flex justify-between gap-2 text-zinc-500">
+          <span>{risk?.legendLow ?? '0%'}</span>
+          <span className="truncate text-center">{risk?.label ?? 'Risk'}</span>
+          <span>{risk?.legendHigh ?? '100%'}</span>
+        </div>
       </div>
     );
   } else if (mode === 'religion') {

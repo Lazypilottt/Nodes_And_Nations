@@ -1,0 +1,1065 @@
+{
+  "generated_at": "2026-11-27T00:00:14+00:00",
+  "countries": 233,
+  "snapshot_years": [
+    1990,
+    1995,
+    2000,
+    2005,
+    2010,
+    2015,
+    2020,
+    2025
+  ],
+  "tiers": {
+    "official": "Official statistics from UN agencies and the World Bank",
+    "research": "Peer-reviewed or specialist research datasets",
+    "index": "Commercial or composite index",
+    "modelled": "Approximation built for this project, not measured",
+    "derived": "Output of this project's models, with back-tests"
+  },
+  "sources": [
+    {
+      "id": "undesa",
+      "name": "International Migrant Stock 2024",
+      "provider": "UN DESA Population Division",
+      "url": "https://www.un.org/development/desa/pd/content/international-migrant-stock",
+      "licence": "See provider's terms",
+      "tier": "official",
+      "description": "Bilateral migrant stock (people living outside their country of birth), both sexes, 1990\u20132024. 2025 is extrapolated by this project.",
+      "files": [
+        {
+          "path": "data/raw/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx",
+          "exists": true,
+          "size_kb": 5865,
+          "updated": "2026-08-17"
+        }
+      ],
+      "variables": [
+        "migrant_stock"
+      ]
+    },
+    {
+      "id": "abel",
+      "name": "Bilateral international migration flow estimates",
+      "provider": "Abel & Cohen (figshare, 2025 release)",
+      "url": "https://figshare.com/articles/dataset/7731233",
+      "licence": "CC BY 4.0",
+      "tier": "research",
+      "description": "Five-year bilateral migration flows 1990\u20132020, estimated from successive UN DESA stock tables (pseudo-Bayesian closed demographic accounting).",
+      "files": [
+        {
+          "path": "data/processed/migration_flows.csv",
+          "exists": true,
+          "size_kb": 1267,
+          "updated": "2026-10-29"
+        }
+      ],
+      "variables": [
+        "flow"
+      ]
+    },
+    {
+      "id": "unhcr",
+      "name": "Refugee Data Finder",
+      "provider": "UNHCR",
+      "url": "https://www.unhcr.org/refugee-statistics/",
+      "licence": "See provider's terms",
+      "tier": "official",
+      "description": "Refugees, asylum seekers, other people in need of international protection and IDPs, by origin and host, 1990\u20132024.",
+      "files": [
+        {
+          "path": "data/raw/cache/unhcr_population.csv",
+          "exists": true,
+          "size_kb": 175,
+          "updated": "2026-10-28"
+        },
+        {
+          "path": "data/raw/cache/unhcr_bilateral.csv",
+          "exists": true,
+          "size_kb": 1976,
+          "updated": "2026-10-29"
+        }
+      ],
+      "variables": [
+        "refugees_abroad_per_1k",
+        "refugees_hosted_per_1k",
+        "idps_per_1k"
+      ]
+    },
+    {
+      "id": "wdi",
+      "name": "World Development Indicators",
+      "provider": "World Bank",
+      "url": "https://databank.worldbank.org/source/world-development-indicators",
+      "licence": "CC BY 4.0",
+      "tier": "official",
+      "description": "Income, growth, prices, labour, demography, urbanisation, connectivity and homicide, 1985\u20132025.",
+      "files": [
+        {
+          "path": "data/raw/cache/worldbank/",
+          "exists": true,
+          "files": 38,
+          "updated": "2026-11-26"
+        }
+      ],
+      "variables": [
+        "gdp_per_capita",
+        "gdp_pc_ppp",
+        "gdp_growth",
+        "inflation",
+        "unemployment",
+        "remittances_gdp",
+        "trade_openness",
+        "resource_rents",
+        "agri_employment",
+        "female_labour_participation",
+        "gini",
+        "population",
+        "pop_density",
+        "urban_pct",
+        "youth_share",
+        "elderly_share",
+        "fertility_rate",
+        "life_expectancy",
+        "internet_users",
+        "mobile_subscriptions",
+        "tourism_per_capita",
+        "homicide_rate"
+      ]
+    },
+    {
+      "id": "wgi",
+      "name": "Worldwide Governance Indicators",
+      "provider": "World Bank",
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+      "licence": "CC BY 4.0",
+      "tier": "research",
+      "description": "Composite estimates of political stability, government effectiveness, voice & accountability and rule of law, 1996 onward.",
+      "files": [
+        {
+          "path": "data/raw/cache/worldbank/",
+          "exists": true,
+          "files": 38,
+          "updated": "2026-11-26"
+        }
+      ],
+      "variables": [
+        "political_stability",
+        "government_effectiveness",
+        "voice_accountability",
+        "rule_of_law"
+      ]
+    },
+    {
+      "id": "ucdp",
+      "name": "UCDP organized violence",
+      "provider": "Uppsala Conflict Data Program (via Our World in Data)",
+      "url": "https://ucdp.uu.se/",
+      "licence": "CC BY 4.0",
+      "tier": "research",
+      "description": "Deaths in state-based, non-state and one-sided violence by country, 1989 onward. The latest year is preliminary.",
+      "files": [
+        {
+          "path": "data/raw/cache/owid/deaths-in-armed-conflicts-by-type.csv",
+          "exists": true,
+          "size_kb": 229,
+          "updated": "2026-10-29"
+        }
+      ],
+      "variables": [
+        "conflict_deaths_per_100k",
+        "conflict_intensity"
+      ]
+    },
+    {
+      "id": "idmc",
+      "name": "Global Internal Displacement Database",
+      "provider": "IDMC (via World Bank and Our World in Data)",
+      "url": "https://www.internal-displacement.org/database",
+      "licence": "See provider's terms",
+      "tier": "research",
+      "description": "New internal displacements by conflict and by disasters (2008\u20132023) and people living in internal displacement (2019 onward).",
+      "files": [
+        {
+          "path": "data/raw/cache/worldbank/idp_new_conflict.csv",
+          "exists": true,
+          "size_kb": 11,
+          "updated": "2026-10-29"
+        },
+        {
+          "path": "data/raw/cache/worldbank/idp_new_disaster.csv",
+          "exists": true,
+          "size_kb": 38,
+          "updated": "2026-10-29"
+        },
+        {
+          "path": "data/raw/cache/owid/internal-displacement.csv",
+          "exists": true,
+          "size_kb": 46,
+          "updated": "2026-10-29"
+        }
+      ],
+      "variables": [
+        "idp_new_conflict_per_1k",
+        "idp_new_disaster_per_1k",
+        "idp_stock_idmc_per_1k"
+      ]
+    },
+    {
+      "id": "pew",
+      "name": "Religious Composition by Country, 2010\u20132020",
+      "provider": "Pew Research Center (via Our World in Data)",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+      "licence": "See provider's terms",
+      "tier": "research",
+      "description": "Most common religion in each country in 2010 and 2020. Replaces the modelled dominant religion wherever available.",
+      "files": [
+        {
+          "path": "data/raw/cache/owid/most-common-religion.csv",
+          "exists": true,
+          "size_kb": 13,
+          "updated": "2026-10-29"
+        }
+      ],
+      "variables": [
+        "dominant_religion"
+      ]
+    },
+    {
+      "id": "cepii",
+      "name": "GeoDist",
+      "provider": "CEPII (Mayer & Zignago, 2011)",
+      "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=6",
+      "licence": "See provider's terms",
+      "tier": "research",
+      "description": "Distance, shared borders, common language and colonial ties for every country pair; landlocked status and area.",
+      "files": [
+        {
+          "path": "data/raw/cepii_dyadic.csv",
+          "exists": true,
+          "size_kb": 1603,
+          "updated": "2026-10-28"
+        },
+        {
+          "path": "data/raw/cepii_country.csv",
+          "exists": true,
+          "size_kb": 7,
+          "updated": "2026-10-28"
+        }
+      ],
+      "variables": [
+        "landlocked",
+        "area_km2"
+      ]
+    },
+    {
+      "id": "undp",
+      "name": "Human Development Report composite indices",
+      "provider": "UNDP",
+      "url": "https://hdr.undp.org/data-center",
+      "licence": "See provider's terms",
+      "tier": "official",
+      "description": "Mean years of schooling.",
+      "files": [
+        {
+          "path": "data/raw/cache/undp_education.csv",
+          "exists": true,
+          "size_kb": 130,
+          "updated": "2026-08-17"
+        }
+      ],
+      "variables": [
+        "education_index"
+      ]
+    },
+    {
+      "id": "ndgain",
+      "name": "ND-GAIN Country Index",
+      "provider": "University of Notre Dame",
+      "url": "https://gain.nd.edu/our-work/country-index/",
+      "licence": "See provider's terms",
+      "tier": "research",
+      "description": "Vulnerability to climate change.",
+      "files": [
+        {
+          "path": "data/raw/ndgain_country_index.csv",
+          "exists": true,
+          "size_kb": 148,
+          "updated": "2026-08-17"
+        }
+      ],
+      "variables": [
+        "climate_vulnerability"
+      ]
+    },
+    {
+      "id": "wb_projections",
+      "name": "Population estimates and projections",
+      "provider": "World Bank (source 40, based on UN World Population Prospects)",
+      "url": "https://databank.worldbank.org/source/population-estimates-and-projections",
+      "licence": "CC BY 4.0",
+      "tier": "official",
+      "description": "Working-age population (15\u201364) and old-age dependency, projected to 2050. Drives the labour-need and labour-supply indices.",
+      "files": [
+        {
+          "path": "data/raw/cache/worldbank/working_age_projection.csv",
+          "exists": true,
+          "size_kb": 245,
+          "updated": "2026-11-26"
+        },
+        {
+          "path": "data/raw/cache/worldbank/old_age_dependency_projection.csv",
+          "exists": true,
+          "size_kb": 329,
+          "updated": "2026-11-26"
+        }
+      ],
+      "variables": []
+    },
+    {
+      "id": "wb_remittances",
+      "name": "Remittance flows and prices",
+      "provider": "World Bank (WDI; Remittance Prices Worldwide)",
+      "url": "https://remittanceprices.worldbank.org/",
+      "licence": "CC BY 4.0",
+      "tier": "official",
+      "description": "Personal remittances received and paid (US$), and the average cost of sending $200 to and from each country (2016\u20132023). Corridor volumes are allocated by this project.",
+      "files": [
+        {
+          "path": "data/raw/cache/worldbank/remittances_received_usd.csv",
+          "exists": true,
+          "size_kb": 136,
+          "updated": "2026-11-26"
+        },
+        {
+          "path": "data/raw/cache/worldbank/remittances_paid_usd.csv",
+          "exists": true,
+          "size_kb": 135,
+          "updated": "2026-11-26"
+        },
+        {
+          "path": "data/raw/cache/worldbank/remittance_cost_to_country.csv",
+          "exists": true,
+          "size_kb": 14,
+          "updated": "2026-11-26"
+        },
+        {
+          "path": "data/raw/cache/worldbank/remittance_cost_from_country.csv",
+          "exists": true,
+          "size_kb": 7,
+          "updated": "2026-11-26"
+        }
+      ],
+      "variables": []
+    },
+    {
+      "id": "wb_health",
+      "name": "Health workforce and service coverage",
+      "provider": "World Bank (WDI; Health Nutrition and Population, from WHO)",
+      "url": "https://www.who.int/data/gho",
+      "licence": "See provider's terms",
+      "tier": "official",
+      "description": "Physicians, nurses and midwives per 1,000 people and the UHC service coverage index, used to apply WHO's health-worker safeguard criteria.",
+      "files": [
+        {
+          "path": "data/raw/cache/worldbank/physicians_per_1k.csv",
+          "exists": true,
+          "size_kb": 45,
+          "updated": "2026-11-26"
+        },
+        {
+          "path": "data/raw/cache/worldbank/nurses_midwives_per_1k.csv",
+          "exists": true,
+          "size_kb": 45,
+          "updated": "2026-11-26"
+        },
+        {
+          "path": "data/raw/cache/worldbank/uhc_service_coverage.csv",
+          "exists": true,
+          "size_kb": 19,
+          "updated": "2026-11-26"
+        }
+      ],
+      "variables": []
+    },
+    {
+      "id": "passport",
+      "name": "Passport Index dataset",
+      "provider": "ilyankou/passport-index-dataset (from Passport Index)",
+      "url": "https://github.com/ilyankou/passport-index-dataset",
+      "licence": "MIT",
+      "tier": "index",
+      "description": "Short-stay visa requirement for every passport and destination (visa-free, visa on arrival, e-visa, visa required). A proxy for openness between countries, not a right to work.",
+      "files": [
+        {
+          "path": "data/raw/cache/passport_index.csv",
+          "exists": true,
+          "size_kb": 682,
+          "updated": "2026-11-26"
+        }
+      ],
+      "variables": []
+    },
+    {
+      "id": "henley",
+      "name": "Henley Passport Index",
+      "provider": "Henley & Partners",
+      "url": "https://www.henleyglobal.com/passport-index",
+      "licence": "See provider's terms",
+      "tier": "index",
+      "description": "Number of destinations a passport holder can visit without a prior visa.",
+      "files": [
+        {
+          "path": "data/raw/henley_passport_index.csv",
+          "exists": true,
+          "size_kb": 66,
+          "updated": "2026-08-17"
+        }
+      ],
+      "variables": [
+        "visa_openness_index"
+      ]
+    },
+    {
+      "id": "modelled",
+      "name": "Cultural & integration indices",
+      "provider": "This project (data/raw/generate_cultural_datasets.py)",
+      "url": "",
+      "licence": "MIT",
+      "tier": "modelled",
+      "description": "MIPEX-style integration scores, cultural openness and religious composition from regional archetypes. Not measured data; excluded from the served prediction models.",
+      "files": [
+        {
+          "path": "data/raw/cultural_integration_index.csv",
+          "exists": true,
+          "size_kb": 88,
+          "updated": "2026-08-17"
+        },
+        {
+          "path": "data/raw/world_religions_demographics.csv",
+          "exists": true,
+          "size_kb": 26,
+          "updated": "2026-08-17"
+        }
+      ],
+      "variables": [
+        "integration_policy_index",
+        "cultural_openness_index",
+        "religious_fractionalization"
+      ]
+    },
+    {
+      "id": "derived",
+      "name": "Forecasts and estimates",
+      "provider": "This project (notebooks 06\u201312)",
+      "url": "",
+      "licence": "MIT",
+      "tier": "derived",
+      "description": "Corridor-size model, PPML gravity, corridor gaps, displacement destination forecast, early warning, labour-partnership scores and corridor remittance estimates. Validation results are shown next to each.",
+      "files": [
+        {
+          "path": "data/exports/displacement_shares.csv",
+          "exists": true,
+          "size_kb": 686,
+          "updated": "2026-10-29"
+        },
+        {
+          "path": "data/exports/early_warning_forecast.csv",
+          "exists": true,
+          "size_kb": 22,
+          "updated": "2026-10-29"
+        },
+        {
+          "path": "data/exports/corridor_potential.csv",
+          "exists": true,
+          "size_kb": 423,
+          "updated": "2026-10-29"
+        },
+        {
+          "path": "data/exports/labour_pairs.csv",
+          "exists": true,
+          "size_kb": 2561,
+          "updated": "2026-11-27"
+        },
+        {
+          "path": "data/exports/diaspora_markets.csv",
+          "exists": true,
+          "size_kb": 430,
+          "updated": "2026-11-27"
+        },
+        {
+          "path": "models/edge_weight_predictor.joblib",
+          "exists": true,
+          "size_kb": 4372,
+          "updated": "2026-10-29"
+        }
+      ],
+      "variables": []
+    }
+  ],
+  "coverage": {
+    "refugees_abroad_per_1k": {
+      "source": "unhcr",
+      "by_year": {
+        "1990": 0.707,
+        "1995": 0.828,
+        "2000": 0.879,
+        "2005": 0.902,
+        "2010": 0.926,
+        "2015": 0.926,
+        "2020": 0.93,
+        "2025": 0.953
+      }
+    },
+    "refugees_hosted_per_1k": {
+      "source": "unhcr",
+      "by_year": {
+        "1990": 0.707,
+        "1995": 0.828,
+        "2000": 0.879,
+        "2005": 0.902,
+        "2010": 0.926,
+        "2015": 0.926,
+        "2020": 0.93,
+        "2025": 0.953
+      }
+    },
+    "idps_per_1k": {
+      "source": "unhcr",
+      "by_year": {
+        "1990": 0.707,
+        "1995": 0.828,
+        "2000": 0.879,
+        "2005": 0.902,
+        "2010": 0.926,
+        "2015": 0.926,
+        "2020": 0.93,
+        "2025": 0.953
+      }
+    },
+    "gdp_per_capita": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.902,
+        "1995": 0.935,
+        "2000": 0.972,
+        "2005": 0.977,
+        "2010": 0.986,
+        "2015": 0.981,
+        "2020": 0.977,
+        "2025": 0.967
+      }
+    },
+    "gdp_pc_ppp": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.865,
+        "1995": 0.884,
+        "2000": 0.898,
+        "2005": 0.907,
+        "2010": 0.916,
+        "2015": 0.921,
+        "2020": 0.921,
+        "2025": 0.921
+      }
+    },
+    "gdp_growth": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.902,
+        "1995": 0.916,
+        "2000": 0.935,
+        "2005": 0.953,
+        "2010": 0.977,
+        "2015": 0.972,
+        "2020": 0.972,
+        "2025": 0.967
+      }
+    },
+    "inflation": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.66,
+        "1995": 0.744,
+        "2000": 0.791,
+        "2005": 0.842,
+        "2010": 0.888,
+        "2015": 0.879,
+        "2020": 0.856,
+        "2025": 0.833
+      }
+    },
+    "unemployment": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.87,
+        "1995": 0.87,
+        "2000": 0.87,
+        "2005": 0.87,
+        "2010": 0.87,
+        "2015": 0.87,
+        "2020": 0.87,
+        "2025": 0.87
+      }
+    },
+    "remittances_gdp": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.572,
+        "1995": 0.698,
+        "2000": 0.744,
+        "2005": 0.814,
+        "2010": 0.842,
+        "2015": 0.856,
+        "2020": 0.833,
+        "2025": 0.814
+      }
+    },
+    "trade_openness": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.684,
+        "1995": 0.758,
+        "2000": 0.8,
+        "2005": 0.828,
+        "2010": 0.842,
+        "2015": 0.865,
+        "2020": 0.86,
+        "2025": 0.847
+      }
+    },
+    "resource_rents": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.842,
+        "1995": 0.893,
+        "2000": 0.958,
+        "2005": 0.963,
+        "2010": 0.967,
+        "2015": 0.977,
+        "2020": 0.967,
+        "2025": 0.912
+      }
+    },
+    "agri_employment": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.87,
+        "1995": 0.87,
+        "2000": 0.87,
+        "2005": 0.87,
+        "2010": 0.87,
+        "2015": 0.87,
+        "2020": 0.87,
+        "2025": 0.87
+      }
+    },
+    "female_labour_participation": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.87,
+        "1995": 0.87,
+        "2000": 0.87,
+        "2005": 0.87,
+        "2010": 0.87,
+        "2015": 0.87,
+        "2020": 0.87,
+        "2025": 0.87
+      }
+    },
+    "gini": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.335,
+        "1995": 0.47,
+        "2000": 0.549,
+        "2005": 0.614,
+        "2010": 0.642,
+        "2015": 0.609,
+        "2020": 0.6,
+        "2025": 0.498
+      }
+    },
+    "population": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "pop_density": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.944,
+        "1995": 0.963,
+        "2000": 0.972,
+        "2005": 0.981,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "urban_pct": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "youth_share": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "elderly_share": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "fertility_rate": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "life_expectancy": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "internet_users": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.967,
+        "1995": 0.865,
+        "2000": 0.949,
+        "2005": 0.953,
+        "2010": 0.953,
+        "2015": 0.963,
+        "2020": 0.888,
+        "2025": 0.865
+      }
+    },
+    "mobile_subscriptions": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.963,
+        "1995": 0.953,
+        "2000": 0.963,
+        "2005": 0.972,
+        "2010": 0.963,
+        "2015": 0.963,
+        "2020": 0.972,
+        "2025": 0.972
+      }
+    },
+    "tourism_per_capita": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.0,
+        "1995": 0.814,
+        "2000": 0.851,
+        "2005": 0.879,
+        "2010": 0.902,
+        "2015": 0.921,
+        "2020": 0.865,
+        "2025": 0.0
+      }
+    },
+    "homicide_rate": {
+      "source": "wdi",
+      "by_year": {
+        "1990": 0.474,
+        "1995": 0.553,
+        "2000": 0.656,
+        "2005": 0.73,
+        "2010": 0.814,
+        "2015": 0.707,
+        "2020": 0.688,
+        "2025": 0.553
+      }
+    },
+    "political_stability": {
+      "source": "wgi",
+      "by_year": {
+        "1990": 0.958,
+        "1995": 0.958,
+        "2000": 0.958,
+        "2005": 0.958,
+        "2010": 0.958,
+        "2015": 0.958,
+        "2020": 0.958,
+        "2025": 0.958
+      }
+    },
+    "government_effectiveness": {
+      "source": "wgi",
+      "by_year": {
+        "1990": 0.949,
+        "1995": 0.949,
+        "2000": 0.949,
+        "2005": 0.949,
+        "2010": 0.949,
+        "2015": 0.949,
+        "2020": 0.949,
+        "2025": 0.949
+      }
+    },
+    "voice_accountability": {
+      "source": "wgi",
+      "by_year": {
+        "1990": 0.958,
+        "1995": 0.958,
+        "2000": 0.958,
+        "2005": 0.958,
+        "2010": 0.958,
+        "2015": 0.958,
+        "2020": 0.949,
+        "2025": 0.949
+      }
+    },
+    "rule_of_law": {
+      "source": "wgi",
+      "by_year": {
+        "1990": 0.958,
+        "1995": 0.958,
+        "2000": 0.958,
+        "2005": 0.958,
+        "2010": 0.958,
+        "2015": 0.958,
+        "2020": 0.958,
+        "2025": 0.958
+      }
+    },
+    "conflict_deaths_per_100k": {
+      "source": "ucdp",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "conflict_intensity": {
+      "source": "ucdp",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "idp_new_conflict_per_1k": {
+      "source": "idmc",
+      "by_year": {
+        "1990": 0.0,
+        "1995": 0.0,
+        "2000": 0.0,
+        "2005": 0.0,
+        "2010": 0.158,
+        "2015": 0.223,
+        "2020": 0.298,
+        "2025": 0.256
+      }
+    },
+    "idp_new_disaster_per_1k": {
+      "source": "idmc",
+      "by_year": {
+        "1990": 0.0,
+        "1995": 0.0,
+        "2000": 0.0,
+        "2005": 0.0,
+        "2010": 0.591,
+        "2015": 0.795,
+        "2020": 0.851,
+        "2025": 0.819
+      }
+    },
+    "idp_stock_idmc_per_1k": {
+      "source": "idmc",
+      "by_year": {
+        "1990": 0.0,
+        "1995": 0.0,
+        "2000": 0.0,
+        "2005": 0.0,
+        "2010": 0.0,
+        "2015": 0.0,
+        "2020": 0.93,
+        "2025": 0.93
+      }
+    },
+    "dominant_religion": {
+      "source": "pew",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "landlocked": {
+      "source": "cepii",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "area_km2": {
+      "source": "cepii",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "education_index": {
+      "source": "undp",
+      "by_year": {
+        "1990": 0.898,
+        "1995": 0.898,
+        "2000": 0.898,
+        "2005": 0.898,
+        "2010": 0.898,
+        "2015": 0.898,
+        "2020": 0.898,
+        "2025": 0.898
+      }
+    },
+    "climate_vulnerability": {
+      "source": "ndgain",
+      "by_year": {
+        "1990": 0.87,
+        "1995": 0.87,
+        "2000": 0.87,
+        "2005": 0.87,
+        "2010": 0.87,
+        "2015": 0.87,
+        "2020": 0.87,
+        "2025": 0.87
+      }
+    },
+    "visa_openness_index": {
+      "source": "henley",
+      "by_year": {
+        "1990": 0.912,
+        "1995": 0.912,
+        "2000": 0.912,
+        "2005": 0.912,
+        "2010": 0.912,
+        "2015": 0.912,
+        "2020": 0.912,
+        "2025": 0.912
+      }
+    },
+    "integration_policy_index": {
+      "source": "modelled",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "cultural_openness_index": {
+      "source": "modelled",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    },
+    "religious_fractionalization": {
+      "source": "modelled",
+      "by_year": {
+        "1990": 1.0,
+        "1995": 1.0,
+        "2000": 1.0,
+        "2005": 1.0,
+        "2010": 1.0,
+        "2015": 1.0,
+        "2020": 1.0,
+        "2025": 1.0
+      }
+    }
+  },
+  "notes": {
+    "religion_measured_share": 0.893
+  }
+}

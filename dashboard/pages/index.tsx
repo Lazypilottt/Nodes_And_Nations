@@ -5,11 +5,16 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import useSWR from 'swr';
 import CorridorComparator from '../components/CorridorComparator';
 import CountryBrief from '../components/CountryBrief';
-import DisplacementPlanner from '../components/DisplacementPlanner';
+import DataSources from '../components/DataSources';
+import DisplacementPlanner, { type PlannerSeed } from '../components/DisplacementPlanner';
 import Distributions from '../components/Distributions';
 import Drivers from '../components/Drivers';
+import EarlyWarning from '../components/EarlyWarning';
 import Flows from '../components/Flows';
 import Header from '../components/Header';
+import HomeView from '../components/Home';
+import LabourPartners from '../components/LabourPartners';
+import Markets from '../components/Markets';
 import NetworkView from '../components/NetworkView';
 import Overview from '../components/Overview';
 import { Skeleton } from '../components/ui';
@@ -21,9 +26,10 @@ export default function Home() {
   const router = useRouter();
   const { data, error, isLoading } = useSWR<Dataset>('/api/dataset', fetcher, { revalidateOnFocus: false });
   const [year, setYear] = useState<Year>(2025);
-  const [view, setView] = useState<View>('overview');
+  const [view, setView] = useState<View>('home');
   const [briefIso, setBriefIso] = useState('IND');
   const [hydrated, setHydrated] = useState(false);
+  const [plannerSeed, setPlannerSeed] = useState<PlannerSeed | null>(null);
 
   // Read view, year and country from the URL once, so links are shareable
   useEffect(() => {
@@ -45,9 +51,20 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, year, briefIso, hydrated]);
 
+  const openPlanner = useCallback((iso3: string, displaced: number) => {
+    setPlannerSeed({ iso3, displaced, key: Date.now() });
+    setView('planner');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const openBrief = useCallback((iso3: string) => {
     setBriefIso(iso3);
     setView('brief');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const navigate = useCallback((v: View) => {
+    setView(v);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -64,7 +81,7 @@ export default function Home() {
         <title>Nodes & Nations — Migration intelligence</title>
         <meta
           name="description"
-          content="Forecast where people displaced by a crisis will go, find gaps in migration corridors, and explore the global migration network, 1990–2025."
+          content="Plan for refugee arrivals, see next year's displacement risks, find labour-mobility partners, cut remittance costs and size diaspora markets, with open data and published back-tests."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -73,9 +90,9 @@ export default function Home() {
         year={year}
         onYearChange={setYear}
         view={view}
-        onViewChange={setView}
+        onViewChange={navigate}
         networkSummary={data?.network_summary ?? []}
-        modularityScores={data?.modularity_scores ?? []}
+        remittanceTotal={data?.remittance.meta?.total_remittances_all_usd ?? null}
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
@@ -101,14 +118,19 @@ export default function Home() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             >
+              {view === 'home' && <HomeView data={data} onNavigate={navigate} />}
               {view === 'overview' && <Overview data={data} year={year} nodesByIso={nodesByIso} onOpenBrief={openBrief} />}
-              {view === 'planner' && <DisplacementPlanner data={data} nodesByIso={nodesByIso} />}
+              {view === 'planner' && <DisplacementPlanner data={data} nodesByIso={nodesByIso} seed={plannerSeed} />}
+              {view === 'warning' && <EarlyWarning data={data} nodesByIso={nodesByIso} onPlan={openPlanner} />}
+              {view === 'labour' && <LabourPartners data={data} nodesByIso={nodesByIso} />}
+              {view === 'markets' && <Markets data={data} nodesByIso={nodesByIso} />}
               {view === 'brief' && <CountryBrief data={data} year={year} iso3={briefIso} onChange={setBriefIso} />}
               {view === 'flows' && <Flows data={data} year={year} onOpenBrief={openBrief} />}
               {view === 'drivers' && <Drivers data={data} year={year} />}
               {view === 'topology' && <NetworkView data={data} year={year} nodes={yearNodes} />}
               {view === 'distributions' && <Distributions data={data} year={year} />}
               {view === 'comparator' && <CorridorComparator nodesByIso={nodesByIso} year={year} />}
+              {view === 'data' && <DataSources data={data} />}
             </motion.div>
           </AnimatePresence>
         )}
@@ -117,9 +139,9 @@ export default function Home() {
       <footer className="no-print border-t border-zinc-200 py-6 text-xs text-zinc-500">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 sm:px-6 lg:px-8">
           <span>
-            Migrant stock: UN DESA International Migrant Stock 2024 (2025 extrapolated). Displacement: UNHCR. Geography: CEPII GeoDist.
+            Migrant stock: UN DESA 2024 (2025 extrapolated). Flows: Abel &amp; Cohen. Displacement: UNHCR, IDMC. Conflict: UCDP. Religion: Pew. Geography: CEPII.
           </span>
-          <span>Religion and integration indices are modelled approximations — see README.</span>
+          <span>Integration and cultural-openness indices are modelled approximations — see Data &amp; sources.</span>
         </div>
       </footer>
     </div>

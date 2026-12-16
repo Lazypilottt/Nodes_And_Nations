@@ -1,0 +1,50 @@
+{
+  "base_year": 2025,
+  "mid_year": 2035,
+  "long_year": 2050,
+  "countries": 215,
+  "shrinking": {
+    "countries": 74,
+    "change": -100558400.0
+  },
+  "growing": {
+    "countries": 140,
+    "change": 522799655.0
+  },
+  "health_safeguard": {
+    "meets_criteria": 52,
+    "density_threshold": 49.0,
+    "uhc_threshold": 55.0,
+    "official_2023_count": 55
+  },
+  "active_conflict": {
+    "threshold_deaths_per_100k": 10.0,
+    "countries": 8
+  },
+  "default_weights": {
+    "network": 0.35,
+    "supply": 0.2,
+    "readiness": 0.2,
+    "access": 0.1,
+    "incentive": 0.05,
+    "untapped": 0.1
+  },
+  "default_filters": {
+    "min_supply": 50,
+    "min_readiness": 20,
+    "exclude_conflict": true,
+    "min_wage_ratio": 1.5
+  },
+  "validation": {
+    "destinations": 194,
+    "rho_feasibility": 0.3533796439560948,
+    "top10_feasibility": 0.4,
+    "rho_network_only": 0.7027984093126101,
+    "top10_network_only": 0.7,
+    "rho_access_only": 0.35835742950243243,
+    "top10_access_only": 0.3,
+    "rho_default_score": 0.523247909735173,
+    "top10_default_score": 0.6
+  },
+  "visa_source": "Passport Index dataset (ilyankou/passport-index-dataset, MIT)"
+}

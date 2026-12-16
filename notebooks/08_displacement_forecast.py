@@ -28,7 +28,7 @@ the first when displacement is new).
 
 Inputs:  UNHCR population API (cached in data/raw/cache/unhcr_bilateral.csv),
          data/raw/cepii_dyadic.csv, data/processed/migration_long.csv,
-         data/raw/cache/worldbank/*.csv, data/raw/cache/ucdp_conflict.csv
+         data/raw/cache/worldbank/*.csv, data/raw/cache/owid/ (UCDP conflict deaths)
 Outputs: data/exports/displacement_model.csv          coefficients
          data/exports/displacement_backtest.csv       accuracy per crisis, model vs baselines
          data/exports/displacement_backtest_shares.csv predicted vs actual shares per crisis
@@ -54,7 +54,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 from data.gravity import ppml_fe
-from data.loader import paths, load_geography_dyadic, load_migration_long
+from data.loader import paths, load_conflict_deaths, load_geography_dyadic, load_migration_long
 
 CACHE_DIR = paths["CACHE_DIR"]
 EXPORTS_DIR = paths["EXPORTS_DIR"]
@@ -140,17 +140,17 @@ def annual_node_table(countries: set) -> pd.DataFrame:
     for name in ("gdp_pc_ppp", "population", "political_stability"):
         d = pd.read_csv(os.path.join(wb, f"{name}.csv"))
         node = d if node is None else node.merge(d, on=["iso3", "year"], how="outer")
-    conflict = pd.read_csv(os.path.join(CACHE_DIR, "ucdp_conflict.csv"))
-    node = node.merge(conflict, on=["iso3", "year"], how="left")
+    node = node.merge(load_conflict_deaths(), on=["iso3", "year"], how="left")
     grid = pd.MultiIndex.from_product([sorted(countries), range(1995, 2026)], names=["iso3", "year"])
     node = node.set_index(["iso3", "year"]).reindex(grid).reset_index().sort_values(["iso3", "year"])
     for c in ("gdp_pc_ppp", "population", "political_stability"):
         node[c] = node.groupby("iso3")[c].transform(lambda s: s.ffill().bfill())
-    node["conflict_intensity"] = node["conflict_intensity"].fillna(0)
+    node["conflict_deaths"] = node["conflict_deaths"].fillna(0)
     node["dest_log_gdp_ppp"] = np.log(node["gdp_pc_ppp"])
     node["dest_log_pop"] = np.log(node["population"])
     node["dest_stability"] = node["political_stability"]
-    node["dest_log_conflict"] = np.log1p(node["conflict_intensity"])
+    # UCDP deaths per 100,000 residents, logged
+    node["dest_log_conflict"] = np.log1p(node["conflict_deaths"] / node["population"] * 1e5)
     return node[["iso3", "year", "population", "dest_log_gdp_ppp", "dest_log_pop",
                  "dest_stability", "dest_log_conflict"]]
 

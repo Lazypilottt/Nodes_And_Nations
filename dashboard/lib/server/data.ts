@@ -2,7 +2,10 @@ import fs from 'fs';
 import path from 'path';
 import { DATA_ROOT, Row, readDataCSV } from '../csv';
 import { INCOME_ORDER, MIPEX_TIERS, mipexTier } from '../theme';
-import type { Dataset, Displacement, Drivers, EdgeRow, NodeRow, RegionFlows, Share, YearDistribution } from '../types';
+import type {
+  Catalog, Dataset, Displacement, Drivers, EarlyWarning, EdgeRow, Labour, LabourOutlookRow, MarketRow, NodeRow, RegionFlows,
+  Remittance, RemittanceCountry, Share, WarningRow, YearDistribution,
+} from '../types';
 
 const NODE_FIELDS: (keyof NodeRow)[] = [
   'iso3', 'year', 'country_name', 'continent', 'un_region', 'income_group',
@@ -13,6 +16,7 @@ const NODE_FIELDS: (keyof NodeRow)[] = [
   'integration_policy_index', 'cultural_openness_index',
   'gdp_pc_ppp', 'political_stability', 'urban_pct', 'youth_share', 'internet_users', 'remittances_gdp',
   'life_expectancy', 'homicide_rate', 'refugees_hosted_per_1k', 'refugees_abroad_per_1k',
+  'conflict_deaths', 'conflict_deaths_per_100k', 'idp_stock_idmc', 'religion_source',
 ];
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
@@ -116,7 +120,7 @@ function distributions(nodeRows: NodeRow[]): Record<number, YearDistribution> {
   return out;
 }
 
-function readJSON(rel: string): Record<string, any> | null {
+export function readJSON(rel: string): Record<string, any> | null {
   const p = path.join(DATA_ROOT, rel);
   if (!fs.existsSync(p)) return null;
   try {
@@ -146,19 +150,42 @@ function drivers(): Drivers {
   };
 }
 
-/** Origin-region × destination-region migrant stock for each snapshot year (for the chord diagram). */
-function regionFlows(): Dataset['region_flows'] {
+export interface Flow {
+  period: number;
+  origin: string;
+  dest: string;
+  flow: number;
+}
+
+let flowsCache: { rows: Row[]; data: Flow[] } | null = null;
+
+/** Five-year bilateral flows (Abel & Cohen), from data/processed/migration_flows.csv. */
+export function migrationFlows(): Flow[] {
+  const rows = readDataCSV('processed/migration_flows.csv');
+  if (flowsCache && flowsCache.rows === rows) return flowsCache.data;
+  const data = rows.map((r) => ({
+    period: Number(r.period_start),
+    origin: String(r.origin_iso3),
+    dest: String(r.dest_iso3),
+    flow: Number(r.flow),
+  }));
+  flowsCache = { rows, data };
+  return data;
+}
+
+/** Origin-region × destination-region totals per year (for the chord diagram). */
+function regionMatrices(records: { origin: string; dest: string; year: number; value: number }[]): Dataset['region_flows'] {
   const meta = countryMeta();
   const levels = { continent: 'continent', region: 'un_region' } as const;
   const acc: Record<number, Record<keyof typeof levels, Map<string, number>>> = {};
-  for (const m of migrationLong()) {
+  for (const m of records) {
     const o = meta.get(m.origin);
     const d = meta.get(m.dest);
     if (!o || !d) continue;
     const y = (acc[m.year] ??= { continent: new Map(), region: new Map() });
     for (const [level, col] of Object.entries(levels) as [keyof typeof levels, string][]) {
       const k = `${o[col]}|${d[col]}`;
-      y[level].set(k, (y[level].get(k) ?? 0) + m.stock);
+      y[level].set(k, (y[level].get(k) ?? 0) + m.value);
     }
   }
   const toMatrix = (pairs: Map<string, number>): RegionFlows => {
@@ -180,6 +207,73 @@ function regionFlows(): Dataset['region_flows'] {
   return out;
 }
 
+function regionFlows(): Dataset['region_flows'] {
+  return regionMatrices(migrationLong().map((m) => ({ origin: m.origin, dest: m.dest, year: m.year, value: m.stock })));
+}
+
+function regionFlows5y(): Dataset['region_flows_5y'] {
+  return regionMatrices(migrationFlows().map((f) => ({ origin: f.origin, dest: f.dest, year: f.period, value: f.flow })));
+}
+
+function earlyWarning(): EarlyWarning {
+  const meta = readJSON('exports/early_warning_meta.json');
+  const latest = meta ? Number(meta.forecast_year) - 1 : 2024;
+  const forecast: WarningRow[] = readDataCSV('exports/early_warning_forecast.csv').map((r) => ({
+    iso3: String(r.iso3),
+    displaced: num(r[`displaced_${latest}`]) ?? 0,
+    new_latest: num(r[`new_${latest}`]) ?? 0,
+    deaths_latest: num(r[`deaths_${latest}`]) ?? 0,
+    deaths_prev: num(r[`deaths_${latest - 1}`]) ?? 0,
+    neighbour_deaths: num(r.neighbour_deaths) ?? 0,
+    idp_new_conflict: num(r.idp_new_conflict),
+    idp_new_disaster: num(r.idp_new_disaster),
+    political_stability: num(r.political_stability),
+    population: num(r.population) ?? 0,
+    predicted_new: num(r.predicted_new) ?? 0,
+    surge_probability: num(r.surge_probability) ?? 0,
+  }));
+  return {
+    forecast,
+    history: readDataCSV('exports/early_warning_history.csv') as any[],
+    backtest: readDataCSV('exports/early_warning_backtest.csv') as any[],
+    importance: readDataCSV('exports/early_warning_importance.csv') as any[],
+    hosts: readDataCSV('exports/host_outlook.csv') as any[],
+    meta,
+  };
+}
+
+export function labourOutlook(): LabourOutlookRow[] {
+  return readDataCSV('exports/labour_outlook.csv') as unknown as LabourOutlookRow[];
+}
+
+function labour(): Labour {
+  return {
+    outlook: labourOutlook(),
+    top_pairs: readDataCSV('exports/labour_top_pairs.csv'),
+    meta: readJSON('exports/labour_meta.json'),
+  };
+}
+
+export function marketRows(): MarketRow[] {
+  return readDataCSV('exports/diaspora_markets.csv') as unknown as MarketRow[];
+}
+
+export function remittanceCountries(): RemittanceCountry[] {
+  return readDataCSV('exports/remittance_countries.csv') as unknown as RemittanceCountry[];
+}
+
+export function remittanceMeta(): Record<string, any> | null {
+  return readJSON('exports/remittance_meta.json');
+}
+
+function remittance(): Remittance {
+  const topSavings = marketRows()
+    .filter((r) => r.home_income_group !== 'High income' && (r.savings_3pct_usd ?? 0) > 0)
+    .sort((a, b) => (b.savings_3pct_usd ?? 0) - (a.savings_3pct_usd ?? 0))
+    .slice(0, 15);
+  return { countries: remittanceCountries(), top_savings: topSavings, meta: remittanceMeta() };
+}
+
 function displacement(): Displacement {
   return {
     backtest: readDataCSV('exports/displacement_backtest.csv') as any[],
@@ -199,6 +293,8 @@ export function buildDataset(): Dataset {
     'exports/drivers_correlations.csv', 'exports/country_migration_profile.csv', 'exports/gravity_ppml.csv',
     'exports/edge_model_ablation.csv', 'exports/edge_model_metrics.json',
     'exports/displacement_backtest.csv', 'exports/displacement_meta.json',
+    'exports/early_warning_forecast.csv', 'exports/data_catalog.json', 'processed/migration_flows.csv',
+    'exports/labour_outlook.csv', 'exports/labour_meta.json', 'exports/diaspora_markets.csv', 'exports/remittance_meta.json',
   ];
   const key = files
     .map((f) => {
@@ -243,7 +339,12 @@ export function buildDataset(): Dataset {
     model_metrics: readJSON('exports/edge_model_metrics.json'),
     drivers: drivers(),
     region_flows: regionFlows(),
+    region_flows_5y: regionFlows5y(),
     displacement: displacement(),
+    early_warning: earlyWarning(),
+    labour: labour(),
+    remittance: remittance(),
+    catalog: readJSON('exports/data_catalog.json') as Catalog | null,
   };
   datasetCache = { key, value };
   return value;

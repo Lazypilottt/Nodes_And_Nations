@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { COUNTRY_GEO_MAP } from '../../lib/countryGeo';
 import { readDataCSV } from '../../lib/csv';
-import { migrationLong, nodes } from '../../lib/server/data';
+import { migrationFlows, migrationLong, nodes } from '../../lib/server/data';
 import { potentialRows } from './potential';
 
 /**
@@ -55,6 +55,24 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     .sort((a, b) => b.expected - a.expected)
     .slice(0, 6);
 
+  // Five-year flows (Abel & Cohen): totals per period and the latest period's main partners
+  const byPeriod = new Map<number, { inflow: number; outflow: number }>();
+  const latestIn = new Map<string, number>();
+  const latestOut = new Map<string, number>();
+  const flows = migrationFlows();
+  const lastPeriod = flows.reduce((m, f) => Math.max(m, f.period), 0);
+  for (const f of flows) {
+    if (f.dest !== iso3 && f.origin !== iso3) continue;
+    const p = byPeriod.get(f.period) ?? { inflow: 0, outflow: 0 };
+    if (f.dest === iso3) p.inflow += f.flow;
+    if (f.origin === iso3) p.outflow += f.flow;
+    byPeriod.set(f.period, p);
+    if (f.period === lastPeriod) {
+      if (f.dest === iso3) latestIn.set(f.origin, f.flow);
+      if (f.origin === iso3) latestOut.set(f.dest, f.flow);
+    }
+  }
+
   res.setHeader('Cache-Control', 'public, max-age=300');
   return res.status(200).json({
     iso3,
@@ -69,5 +87,11 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     },
     if_displaced: ifDisplaced,
     exposure,
+    flows: {
+      periods: Array.from(byPeriod, ([period, v]) => ({ period, ...v })).sort((a, b) => a.period - b.period),
+      latest_period: lastPeriod,
+      latest_in: top(latestIn).slice(0, 5),
+      latest_out: top(latestOut).slice(0, 5),
+    },
   });
 }

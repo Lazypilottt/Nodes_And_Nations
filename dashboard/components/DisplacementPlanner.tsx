@@ -76,6 +76,13 @@ const METHOD_LABELS: Record<BacktestRow['method'], string> = {
   distance_only: 'Nearest countries',
 };
 
+/** Origin and size handed over from another view (e.g. the early-warning watchlist). */
+export interface PlannerSeed {
+  iso3: string;
+  displaced: number;
+  key: number;
+}
+
 function useDebounced<T>(value: T, ms: number): T {
   const [v, setV] = useState(value);
   useEffect(() => {
@@ -85,11 +92,19 @@ function useDebounced<T>(value: T, ms: number): T {
   return v;
 }
 
-export default function DisplacementPlanner({ data, nodesByIso }: { data: Dataset; nodesByIso: Record<string, NodeRow> }) {
+export default function DisplacementPlanner({
+  data,
+  nodesByIso,
+  seed,
+}: {
+  data: Dataset;
+  nodesByIso: Record<string, NodeRow>;
+  seed?: PlannerSeed | null;
+}) {
   const [params, setParams] = useState<Params>({
     engine: 'model',
-    epicenter: 'SDN',
-    displaced: 3_000_000,
+    epicenter: seed?.iso3 ?? 'SDN',
+    displaced: seed ? Math.min(10_000_000, Math.max(50_000, seed.displaced)) : 3_000_000,
     closed: [],
     scenario: 'conflict',
     intensity: 80,
@@ -135,6 +150,17 @@ export default function DisplacementPlanner({ data, nodesByIso }: { data: Datase
       });
     return () => ctrl.abort();
   }, [debounced]);
+
+  useEffect(() => {
+    if (!seed) return;
+    setParams((p) => ({
+      ...p,
+      engine: 'model',
+      epicenter: seed.iso3,
+      displaced: Math.min(10_000_000, Math.max(50_000, seed.displaced)),
+      closed: [],
+    }));
+  }, [seed]);
 
   const update = (patch: Partial<Params>) => setParams((p) => ({ ...p, ...patch }));
   const toggleClosed = (iso: string) =>

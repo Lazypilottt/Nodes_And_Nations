@@ -2,8 +2,8 @@
   "train_years": "2000\u20132024",
   "n_obs": 311024,
   "pseudo_r2": {
-    "network": 0.7962729644909602,
-    "network_prior": 0.9259798069971776
+    "network": 0.7934099803496993,
+    "network_prior": 0.9235717183534865
   },
   "features": {
     "log_dist": "Distance (log km)",
@@ -34,8 +34,8 @@
     },
     {
       "method": "model",
-      "overlap": 0.5207653390340642,
-      "top5_hits": 3.7142857142857144
+      "overlap": 0.5252266484599617,
+      "top5_hits": 3.857142857142857
     }
   ],
   "displaced_definition": "UNHCR refugees + asylum seekers + other people in need of international protection"

@@ -1,0 +1,46 @@
+{
+  "year": 2024,
+  "sdg_target_pct": 3.0,
+  "cost_years": [
+    2021,
+    2023
+  ],
+  "fallback_cost_pct": 3.0703105,
+  "total_remittances_all_usd": 881655045276.8005,
+  "total_remittances_lmic_usd": 680100818411.8625,
+  "scenarios_lmic": {
+    "country_averages": {
+      "cost_pct": 3.0197538286336,
+      "fees_usd": 20537370502.56067,
+      "savings_usd": 2405773854.3578954
+    },
+    "usd200_global_average": {
+      "cost_pct": 6.49,
+      "fees_usd": 44138543114.929886,
+      "savings_usd": 23735518562.574005
+    },
+    "usd500_global_average": {
+      "cost_pct": 4.3,
+      "fees_usd": 29244335191.710087,
+      "savings_usd": 8841310639.354212
+    }
+  },
+  "benchmarks_pct": {
+    "usd200_global_average": 6.49,
+    "usd500_global_average": 4.3
+  },
+  "cost_basis_share": {
+    "both": 0.9031160421141364,
+    "global": 0.007517911893740469,
+    "receiving": 0.0780958108424305,
+    "sending": 0.01127023514969273
+  },
+  "validation": {
+    "hosts": 152,
+    "log_correlation": 0.80439153738127,
+    "rank_correlation": 0.7657720460090622,
+    "implied_total_usd": 852399917155.5931,
+    "reported_total_usd": 631141295352.7437
+  },
+  "method": "Inflows split by migrants \u00d7 host income per head (PPP), after Ratha & Shaw (2007)"
+}

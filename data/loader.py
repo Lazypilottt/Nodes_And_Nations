@@ -309,32 +309,19 @@ def load_ndgain() -> pd.DataFrame:
     return pd.DataFrame(columns=["iso3", "year", "climate_vulnerability"])
 
 
-def load_conflict_long() -> pd.DataFrame:
-    """Read conflict data and return long frame with columns: iso3, year, conflict_intensity."""
-    candidates = [
-        CACHE_DIR / "ucdp_conflict.csv",
-        RAW_DIR / "Conflict_Intensity_Pivot_Updated.csv",
-    ]
-    for p in candidates:
-        if not p.exists():
-            continue
-        df = pd.read_csv(p)
-        if "iso3" in [c.lower() for c in df.columns] and "conflict_intensity" in [c.lower() for c in df.columns]:
-            df.columns = [c.lower() for c in df.columns]
-            df["year"] = pd.to_numeric(df["year"], errors="coerce").astype(int)
-            df["conflict_intensity"] = pd.to_numeric(df["conflict_intensity"], errors="coerce").fillna(0.0)
-            return df[["iso3", "year", "conflict_intensity"]].dropna(subset=["iso3", "year"])
-        iso_col = next((c for c in df.columns if c.strip().lower() in ("iso3", "iso")), df.columns[0])
-        year_cols = [c for c in df.columns if str(c).strip().isdigit()]
-        if not year_cols:
-            year_cols = [c for c in df.columns if c not in (iso_col, "Country_Name", "Country", "country")]
-        long = df.melt(id_vars=[iso_col], value_vars=year_cols, var_name="year", value_name="conflict_intensity")
-        long = long.rename(columns={iso_col: "iso3"})
-        long["year"] = pd.to_numeric(long["year"], errors="coerce").astype(int)
-        long["conflict_intensity"] = pd.to_numeric(long["conflict_intensity"], errors="coerce").fillna(0.0)
-        long = long.dropna(subset=["year", "iso3"])
-        return long[["iso3", "year", "conflict_intensity"]]
-    return pd.DataFrame(columns=["iso3", "year", "conflict_intensity"])
+def load_conflict_deaths() -> pd.DataFrame:
+    """
+    Annual UCDP deaths in organized violence (state-based, non-state, one-sided)
+    by country: iso3, year, conflict_deaths. Downloaded by step 01 from Our
+    World in Data's copy of the UCDP datasets.
+    """
+    p = CACHE_DIR / "owid" / "deaths-in-armed-conflicts-by-type.csv"
+    if not p.exists():
+        return pd.DataFrame(columns=["iso3", "year", "conflict_deaths"])
+    d = pd.read_csv(p)
+    d = d[d["code"].notna() & ~d["code"].astype(str).str.startswith("OWID")]
+    cols = [c for c in d.columns if c.startswith("number_deaths")]
+    return pd.DataFrame({"iso3": d["code"], "year": d["year"], "conflict_deaths": d[cols].fillna(0).sum(axis=1)})
 
 
 def load_henley() -> pd.DataFrame:
@@ -397,11 +384,6 @@ def load_factors() -> pd.DataFrame:
         if not nd.empty:
             factors = factors.merge(nd, on=["iso3", "year"], how="left")
 
-    if "conflict_intensity" not in factors.columns or factors["conflict_intensity"].isna().all():
-        conf = load_conflict_long()
-        if not conf.empty:
-            factors = factors.merge(conf, on=["iso3", "year"], how="left")
-        factors["conflict_intensity"] = factors["conflict_intensity"].fillna(0.0)
 
     if "visa_openness_index" not in factors.columns or factors["visa_openness_index"].isna().all():
         hen = load_henley()

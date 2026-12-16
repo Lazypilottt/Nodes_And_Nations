@@ -6,6 +6,55 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- **Labour partners** (`notebooks/11_labour_mobility.py`, `/api/partners`):
+  workforce outlook for 215 countries from World Bank projections to 2050
+  (labour need, demand, supply and partner readiness), WHO health-worker
+  safeguard criteria applied to World Bank data, an active-conflict flag, and
+  partnership signals for every country pair (diaspora, Passport Index visa
+  access, language, distance, income gap, untapped corridor). The dashboard
+  ranks partners or destinations with adjustable weights and eligibility
+  filters; validated against 2015–2020 flows.
+- **Remittances & markets** (`notebooks/12_remittance_markets.py`,
+  `/api/markets`): corridor-level remittance estimates (World Bank inflows
+  allocated by migrants × host income), costs from the World Bank's country
+  averages, fees and savings at the 3% target as a range up to the $200 global
+  average, a transfer-cost calculator, a diaspora market sizer and the
+  corridors where cutting fees would help most; validated against reported
+  outflows.
+- **Home page** that starts from the problems the tools solve, and a header
+  that puts the decision tools first with the research views under *Explore*.
+- Country briefs show the workforce outlook, labour role, safeguard status and
+  remittances. New downloads for the labour and remittance tables.
+- `data/worldbank.py`: shared World Bank API access with retries and caching.
+- Figures 21 (labour outlook) and 22 (remittance fees); tests for the
+  remittance allocation, corridor costs and safeguard criteria.
+- **Displacement early warning** (`notebooks/10_displacement_early_warning.py`):
+  next-year forecast of new cross-border displacement per origin (volume and
+  surge probability) from UCDP conflict deaths, IDMC internal displacement,
+  governance, the economy and displacement history, with a rolling back-test
+  against "same as last year". Chained with the destination model into a host
+  outlook of expected arrivals. New Early warning view; "Plan →" hands an
+  origin to the displacement planner.
+- **Data catalog** (`notebooks/13_data_catalog.py`) and **Data & sources**
+  view: every source's provider, reliability tier, licence, freshness and
+  coverage by variable and year; dataset downloads via `/api/download`.
+- **Five-year migration flows** (Abel & Cohen, 2025 release) in
+  `data/processed/migration_flows.csv`: a stock/flows toggle on the chord
+  diagram and flows in country briefs.
+- **IDMC internal displacement**: new displacements by conflict and by
+  disasters, and people living in internal displacement.
+- Country briefs show flows, conflict deaths, internal displacement, the
+  early-warning forecast and expected arrivals.
+- Figure 20 (early-warning forecast).
+
+### Changed (data reliability)
+- **Conflict** now comes from UCDP deaths in organized violence (state-based,
+  non-state and one-sided) via Our World in Data. `conflict_intensity` is
+  log(1 + deaths per 100,000). The previous conflict file, of unclear origin
+  and mixing intensity codes with death counts, was removed.
+- **Most common religion** now comes from Pew Research Center (2010, 2020) for
+  89% of countries; the modelled value is kept only as a marked fallback
+  (`religion_source`) and is faded on the map.
 - **Displacement planner** (`notebooks/08_displacement_forecast.py`): a
   destination-choice model fitted on UNHCR origin × host data 2000–2024
   (two PPML models with origin × year fixed effects, averaged), back-tested on

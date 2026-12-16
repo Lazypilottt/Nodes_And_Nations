@@ -1,0 +1,429 @@
+entity,code,year,most_popular_religion
+Afghanistan,AFG,2010,Muslims
+Afghanistan,AFG,2020,Muslims
+Africa,OWID_AFR,2010,Christians
+Africa,OWID_AFR,2020,Christians
+Albania,ALB,2010,Muslims
+Albania,ALB,2020,Muslims
+Algeria,DZA,2010,Muslims
+Algeria,DZA,2020,Muslims
+Angola,AGO,2010,Christians
+Angola,AGO,2020,Christians
+Argentina,ARG,2010,Christians
+Argentina,ARG,2020,Christians
+Armenia,ARM,2010,Christians
+Armenia,ARM,2020,Christians
+Aruba,ABW,2010,Christians
+Aruba,ABW,2020,Christians
+Asia,OWID_ASI,2010,Religiously Unaffiliated
+Asia,OWID_ASI,2020,Religiously Unaffiliated
+Asia-Pacific (Pew),PEW_APA,2010,Religiously Unaffiliated
+Asia-Pacific (Pew),PEW_APA,2020,Religiously Unaffiliated
+Australia,AUS,2010,Christians
+Australia,AUS,2020,Christians
+Austria,AUT,2010,Christians
+Austria,AUT,2020,Christians
+Azerbaijan,AZE,2010,Muslims
+Azerbaijan,AZE,2020,Muslims
+Bahamas,BHS,2010,Christians
+Bahamas,BHS,2020,Christians
+Bahrain,BHR,2010,Muslims
+Bahrain,BHR,2020,Muslims
+Bangladesh,BGD,2010,Muslims
+Bangladesh,BGD,2020,Muslims
+Barbados,BRB,2010,Christians
+Barbados,BRB,2020,Christians
+Belarus,BLR,2010,Christians
+Belarus,BLR,2020,Christians
+Belgium,BEL,2010,Christians
+Belgium,BEL,2020,Christians
+Belize,BLZ,2010,Christians
+Belize,BLZ,2020,Christians
+Benin,BEN,2010,Christians
+Benin,BEN,2020,Christians
+Bhutan,BTN,2010,Buddhists
+Bhutan,BTN,2020,Buddhists
+Bolivia,BOL,2010,Christians
+Bolivia,BOL,2020,Christians
+Bosnia and Herzegovina,BIH,2010,Muslims
+Bosnia and Herzegovina,BIH,2020,Muslims
+Botswana,BWA,2010,Christians
+Botswana,BWA,2020,Christians
+Brazil,BRA,2010,Christians
+Brazil,BRA,2020,Christians
+Brunei,BRN,2010,Muslims
+Brunei,BRN,2020,Muslims
+Bulgaria,BGR,2010,Christians
+Bulgaria,BGR,2020,Christians
+Burkina Faso,BFA,2010,Muslims
+Burkina Faso,BFA,2020,Muslims
+Burundi,BDI,2010,Christians
+Burundi,BDI,2020,Christians
+Cambodia,KHM,2010,Buddhists
+Cambodia,KHM,2020,Buddhists
+Cameroon,CMR,2010,Christians
+Cameroon,CMR,2020,Christians
+Canada,CAN,2010,Christians
+Canada,CAN,2020,Christians
+Cape Verde,CPV,2010,Christians
+Cape Verde,CPV,2020,Christians
+Central African Republic,CAF,2010,Christians
+Central African Republic,CAF,2020,Christians
+Chad,TCD,2010,Muslims
+Chad,TCD,2020,Muslims
+Channel Islands,OWID_CIS,2010,Christians
+Channel Islands,OWID_CIS,2020,Christians
+Chile,CHL,2010,Christians
+Chile,CHL,2020,Christians
+China,CHN,2010,Religiously Unaffiliated
+China,CHN,2020,Religiously Unaffiliated
+Colombia,COL,2010,Christians
+Colombia,COL,2020,Christians
+Comoros,COM,2010,Muslims
+Comoros,COM,2020,Muslims
+Congo,COG,2010,Christians
+Congo,COG,2020,Christians
+Costa Rica,CRI,2010,Christians
+Costa Rica,CRI,2020,Christians
+Cote d'Ivoire,CIV,2010,Muslims
+Cote d'Ivoire,CIV,2020,Muslims
+Croatia,HRV,2010,Christians
+Croatia,HRV,2020,Christians
+Cuba,CUB,2010,Christians
+Cuba,CUB,2020,Christians
+Curacao,CUW,2010,Christians
+Curacao,CUW,2020,Christians
+Cyprus,CYP,2010,Christians
+Cyprus,CYP,2020,Christians
+Czechia,CZE,2010,Religiously Unaffiliated
+Czechia,CZE,2020,Religiously Unaffiliated
+Democratic Republic of Congo,COD,2010,Christians
+Democratic Republic of Congo,COD,2020,Christians
+Denmark,DNK,2010,Christians
+Denmark,DNK,2020,Christians
+Djibouti,DJI,2010,Muslims
+Djibouti,DJI,2020,Muslims
+Dominican Republic,DOM,2010,Christians
+Dominican Republic,DOM,2020,Christians
+East Timor,TLS,2010,Christians
+East Timor,TLS,2020,Christians
+Ecuador,ECU,2010,Christians
+Ecuador,ECU,2020,Christians
+Egypt,EGY,2010,Muslims
+Egypt,EGY,2020,Muslims
+El Salvador,SLV,2010,Christians
+El Salvador,SLV,2020,Christians
+Equatorial Guinea,GNQ,2010,Christians
+Equatorial Guinea,GNQ,2020,Christians
+Eritrea,ERI,2010,Muslims
+Eritrea,ERI,2020,Muslims
+Estonia,EST,2010,Christians
+Estonia,EST,2020,Christians
+Eswatini,SWZ,2010,Christians
+Eswatini,SWZ,2020,Christians
+Ethiopia,ETH,2010,Christians
+Ethiopia,ETH,2020,Christians
+Europe,OWID_EUR,2010,Christians
+Europe,OWID_EUR,2020,Christians
+Europe (Pew),PEW_EUR,2010,Christians
+Europe (Pew),PEW_EUR,2020,Christians
+Fiji,FJI,2010,Christians
+Fiji,FJI,2020,Christians
+Finland,FIN,2010,Christians
+Finland,FIN,2020,Christians
+France,FRA,2010,Christians
+France,FRA,2020,Christians
+French Guiana,GUF,2010,Christians
+French Guiana,GUF,2020,Christians
+French Polynesia,PYF,2010,Christians
+French Polynesia,PYF,2020,Christians
+Gabon,GAB,2010,Christians
+Gabon,GAB,2020,Christians
+Gambia,GMB,2010,Muslims
+Gambia,GMB,2020,Muslims
+Georgia,GEO,2010,Christians
+Georgia,GEO,2020,Christians
+Germany,DEU,2010,Christians
+Germany,DEU,2020,Christians
+Ghana,GHA,2010,Christians
+Ghana,GHA,2020,Christians
+Greece,GRC,2010,Christians
+Greece,GRC,2020,Christians
+Grenada,GRD,2010,Christians
+Grenada,GRD,2020,Christians
+Guadeloupe,GLP,2010,Christians
+Guadeloupe,GLP,2020,Christians
+Guam,GUM,2010,Christians
+Guam,GUM,2020,Christians
+Guatemala,GTM,2010,Christians
+Guatemala,GTM,2020,Christians
+Guinea,GIN,2010,Muslims
+Guinea,GIN,2020,Muslims
+Guinea-Bissau,GNB,2010,Muslims
+Guinea-Bissau,GNB,2020,Muslims
+Guyana,GUY,2010,Christians
+Guyana,GUY,2020,Christians
+Haiti,HTI,2010,Christians
+Haiti,HTI,2020,Christians
+Honduras,HND,2010,Christians
+Honduras,HND,2020,Christians
+Hong Kong,HKG,2010,Religiously Unaffiliated
+Hong Kong,HKG,2020,Religiously Unaffiliated
+Hungary,HUN,2010,Christians
+Hungary,HUN,2020,Christians
+Iceland,ISL,2010,Christians
+Iceland,ISL,2020,Christians
+India,IND,2010,Hindus
+India,IND,2020,Hindus
+Indonesia,IDN,2010,Muslims
+Indonesia,IDN,2020,Muslims
+Iran,IRN,2010,Muslims
+Iran,IRN,2020,Muslims
+Iraq,IRQ,2010,Muslims
+Iraq,IRQ,2020,Muslims
+Ireland,IRL,2010,Christians
+Ireland,IRL,2020,Christians
+Israel,ISR,2010,Jews
+Israel,ISR,2020,Jews
+Italy,ITA,2010,Christians
+Italy,ITA,2020,Christians
+Jamaica,JAM,2010,Christians
+Jamaica,JAM,2020,Christians
+Japan,JPN,2010,Religiously Unaffiliated
+Japan,JPN,2020,Religiously Unaffiliated
+Jordan,JOR,2010,Muslims
+Jordan,JOR,2020,Muslims
+Kazakhstan,KAZ,2010,Muslims
+Kazakhstan,KAZ,2020,Muslims
+Kenya,KEN,2010,Christians
+Kenya,KEN,2020,Christians
+Kiribati,KIR,2010,Christians
+Kiribati,KIR,2020,Christians
+Kosovo,OWID_KOS,2010,Muslims
+Kosovo,OWID_KOS,2020,Muslims
+Kuwait,KWT,2010,Muslims
+Kuwait,KWT,2020,Muslims
+Kyrgyzstan,KGZ,2010,Muslims
+Kyrgyzstan,KGZ,2020,Muslims
+Laos,LAO,2010,Buddhists
+Laos,LAO,2020,Buddhists
+Latin America-Caribbean (Pew),PEW_LAC,2010,Christians
+Latin America-Caribbean (Pew),PEW_LAC,2020,Christians
+Latvia,LVA,2010,Christians
+Latvia,LVA,2020,Christians
+Lebanon,LBN,2010,Muslims
+Lebanon,LBN,2020,Muslims
+Lesotho,LSO,2010,Christians
+Lesotho,LSO,2020,Christians
+Liberia,LBR,2010,Christians
+Liberia,LBR,2020,Christians
+Libya,LBY,2010,Muslims
+Libya,LBY,2020,Muslims
+Lithuania,LTU,2010,Christians
+Lithuania,LTU,2020,Christians
+Luxembourg,LUX,2010,Christians
+Luxembourg,LUX,2020,Christians
+Macao,MAC,2010,Religiously Unaffiliated
+Macao,MAC,2020,Religiously Unaffiliated
+Madagascar,MDG,2010,Christians
+Madagascar,MDG,2020,Christians
+Malawi,MWI,2010,Christians
+Malawi,MWI,2020,Christians
+Malaysia,MYS,2010,Muslims
+Malaysia,MYS,2020,Muslims
+Maldives,MDV,2010,Muslims
+Maldives,MDV,2020,Muslims
+Mali,MLI,2010,Muslims
+Mali,MLI,2020,Muslims
+Malta,MLT,2010,Christians
+Malta,MLT,2020,Christians
+Martinique,MTQ,2010,Christians
+Martinique,MTQ,2020,Christians
+Mauritania,MRT,2010,Muslims
+Mauritania,MRT,2020,Muslims
+Mauritius,MUS,2010,Hindus
+Mauritius,MUS,2020,Hindus
+Mayotte,MYT,2010,Muslims
+Mayotte,MYT,2020,Muslims
+Mexico,MEX,2010,Christians
+Mexico,MEX,2020,Christians
+Micronesia (country),FSM,2010,Christians
+Micronesia (country),FSM,2020,Christians
+Middle East-North Africa (Pew),PEW_MENA,2010,Muslims
+Middle East-North Africa (Pew),PEW_MENA,2020,Muslims
+Moldova,MDA,2010,Christians
+Moldova,MDA,2020,Christians
+Mongolia,MNG,2010,Buddhists
+Mongolia,MNG,2020,Buddhists
+Montenegro,MNE,2010,Christians
+Montenegro,MNE,2020,Christians
+Morocco,MAR,2010,Muslims
+Morocco,MAR,2020,Muslims
+Mozambique,MOZ,2010,Christians
+Mozambique,MOZ,2020,Christians
+Myanmar,MMR,2010,Buddhists
+Myanmar,MMR,2020,Buddhists
+Namibia,NAM,2010,Christians
+Namibia,NAM,2020,Christians
+Nepal,NPL,2010,Hindus
+Nepal,NPL,2020,Hindus
+Netherlands,NLD,2010,Religiously Unaffiliated
+Netherlands,NLD,2020,Religiously Unaffiliated
+New Caledonia,NCL,2010,Christians
+New Caledonia,NCL,2020,Christians
+New Zealand,NZL,2010,Christians
+New Zealand,NZL,2020,Religiously Unaffiliated
+Nicaragua,NIC,2010,Christians
+Nicaragua,NIC,2020,Christians
+Niger,NER,2010,Muslims
+Niger,NER,2020,Muslims
+Nigeria,NGA,2010,Muslims
+Nigeria,NGA,2020,Muslims
+North America,OWID_NAM,2010,Christians
+North America,OWID_NAM,2020,Christians
+North America (Pew),PEW_NAM,2010,Christians
+North America (Pew),PEW_NAM,2020,Christians
+North Korea,PRK,2010,Religiously Unaffiliated
+North Korea,PRK,2020,Religiously Unaffiliated
+North Macedonia,MKD,2010,Christians
+North Macedonia,MKD,2020,Christians
+Norway,NOR,2010,Christians
+Norway,NOR,2020,Christians
+Oceania,OWID_OCE,2010,Christians
+Oceania,OWID_OCE,2020,Christians
+Oman,OMN,2010,Muslims
+Oman,OMN,2020,Muslims
+Pakistan,PAK,2010,Muslims
+Pakistan,PAK,2020,Muslims
+Palestine,PSE,2010,Muslims
+Palestine,PSE,2020,Muslims
+Panama,PAN,2010,Christians
+Panama,PAN,2020,Christians
+Papua New Guinea,PNG,2010,Christians
+Papua New Guinea,PNG,2020,Christians
+Paraguay,PRY,2010,Christians
+Paraguay,PRY,2020,Christians
+Peru,PER,2010,Christians
+Peru,PER,2020,Christians
+Philippines,PHL,2010,Christians
+Philippines,PHL,2020,Christians
+Poland,POL,2010,Christians
+Poland,POL,2020,Christians
+Portugal,PRT,2010,Christians
+Portugal,PRT,2020,Christians
+Puerto Rico,PRI,2010,Christians
+Puerto Rico,PRI,2020,Christians
+Qatar,QAT,2010,Muslims
+Qatar,QAT,2020,Muslims
+Reunion,REU,2010,Christians
+Reunion,REU,2020,Christians
+Romania,ROU,2010,Christians
+Romania,ROU,2020,Christians
+Russia,RUS,2010,Christians
+Russia,RUS,2020,Christians
+Rwanda,RWA,2010,Christians
+Rwanda,RWA,2020,Christians
+Saint Lucia,LCA,2010,Christians
+Saint Lucia,LCA,2020,Christians
+Saint Vincent and the Grenadines,VCT,2010,Christians
+Saint Vincent and the Grenadines,VCT,2020,Christians
+Samoa,WSM,2010,Christians
+Samoa,WSM,2020,Christians
+Sao Tome and Principe,STP,2010,Christians
+Sao Tome and Principe,STP,2020,Christians
+Saudi Arabia,SAU,2010,Muslims
+Saudi Arabia,SAU,2020,Muslims
+Senegal,SEN,2010,Muslims
+Senegal,SEN,2020,Muslims
+Serbia,SRB,2010,Christians
+Serbia,SRB,2020,Christians
+Seychelles,SYC,2010,Christians
+Seychelles,SYC,2020,Christians
+Sierra Leone,SLE,2010,Muslims
+Sierra Leone,SLE,2020,Muslims
+Singapore,SGP,2010,Buddhists
+Singapore,SGP,2020,Buddhists
+Slovakia,SVK,2010,Christians
+Slovakia,SVK,2020,Christians
+Slovenia,SVN,2010,Christians
+Slovenia,SVN,2020,Christians
+Solomon Islands,SLB,2010,Christians
+Solomon Islands,SLB,2020,Christians
+Somalia,SOM,2010,Muslims
+Somalia,SOM,2020,Muslims
+South Africa,ZAF,2010,Christians
+South Africa,ZAF,2020,Christians
+South America,OWID_SAM,2010,Christians
+South America,OWID_SAM,2020,Christians
+South Korea,KOR,2010,Religiously Unaffiliated
+South Korea,KOR,2020,Religiously Unaffiliated
+South Sudan,SSD,2010,Christians
+South Sudan,SSD,2020,Christians
+Spain,ESP,2010,Christians
+Spain,ESP,2020,Christians
+Sri Lanka,LKA,2010,Buddhists
+Sri Lanka,LKA,2020,Buddhists
+Sub-Saharan Africa (Pew),PEW_SSA,2010,Christians
+Sub-Saharan Africa (Pew),PEW_SSA,2020,Christians
+Sudan,SDN,2010,Muslims
+Sudan,SDN,2020,Muslims
+Suriname,SUR,2010,Christians
+Suriname,SUR,2020,Christians
+Sweden,SWE,2010,Christians
+Sweden,SWE,2020,Christians
+Switzerland,CHE,2010,Christians
+Switzerland,CHE,2020,Christians
+Syria,SYR,2010,Muslims
+Syria,SYR,2020,Muslims
+Taiwan,TWN,2010,Other Religions
+Taiwan,TWN,2020,Other Religions
+Tajikistan,TJK,2010,Muslims
+Tajikistan,TJK,2020,Muslims
+Tanzania,TZA,2010,Christians
+Tanzania,TZA,2020,Christians
+Thailand,THA,2010,Buddhists
+Thailand,THA,2020,Buddhists
+Togo,TGO,2010,Christians
+Togo,TGO,2020,Christians
+Tonga,TON,2010,Christians
+Tonga,TON,2020,Christians
+Trinidad and Tobago,TTO,2010,Christians
+Trinidad and Tobago,TTO,2020,Christians
+Tunisia,TUN,2010,Muslims
+Tunisia,TUN,2020,Muslims
+Turkey,TUR,2010,Muslims
+Turkey,TUR,2020,Muslims
+Turkmenistan,TKM,2010,Muslims
+Turkmenistan,TKM,2020,Muslims
+Uganda,UGA,2010,Christians
+Uganda,UGA,2020,Christians
+Ukraine,UKR,2010,Christians
+Ukraine,UKR,2020,Christians
+United Arab Emirates,ARE,2010,Muslims
+United Arab Emirates,ARE,2020,Muslims
+United Kingdom,GBR,2010,Christians
+United Kingdom,GBR,2020,Christians
+United States,USA,2010,Christians
+United States,USA,2020,Christians
+United States Virgin Islands,VIR,2010,Christians
+United States Virgin Islands,VIR,2020,Christians
+Uruguay,URY,2010,Christians
+Uruguay,URY,2020,Religiously Unaffiliated
+Uzbekistan,UZB,2010,Muslims
+Uzbekistan,UZB,2020,Muslims
+Vanuatu,VUT,2010,Christians
+Vanuatu,VUT,2020,Christians
+Venezuela,VEN,2010,Christians
+Venezuela,VEN,2020,Christians
+Vietnam,VNM,2010,Religiously Unaffiliated
+Vietnam,VNM,2020,Religiously Unaffiliated
+Western Sahara,ESH,2010,Muslims
+Western Sahara,ESH,2020,Muslims
+World,OWID_WRL,2010,Christians
+World,OWID_WRL,2020,Christians
+Yemen,YEM,2010,Muslims
+Yemen,YEM,2020,Muslims
+Zambia,ZMB,2010,Christians
+Zambia,ZMB,2020,Christians
+Zimbabwe,ZWE,2010,Christians
+Zimbabwe,ZWE,2020,Christians

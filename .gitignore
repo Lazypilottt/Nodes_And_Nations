@@ -26,8 +26,9 @@ npm-debug.log*
 .idea/
 *.swp
 
-# Third-party downloads that data/raw/build_geography.py converts to CSV
+# Third-party downloads that the pipeline converts to smaller CSVs
 data/raw/cache/cepii/
+data/raw/cache/abel_bilat_mig.csv
 
 # Local environment & logs
 .env
