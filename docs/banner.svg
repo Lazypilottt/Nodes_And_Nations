@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Nodes &amp; Nations: migration intelligence for decisions">
+<defs>
+<clipPath id="card"><rect width="1280" height="360" rx="18"/></clipPath>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0.42" stop-color="#fff" stop-opacity="0"/><stop offset="0.62" stop-color="#fff" stop-opacity="1"/><stop offset="0.94" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0.2"/></linearGradient>
+<mask id="m"><rect width="1280" height="360" fill="url(#fade)"/></mask>
+<pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse" x="-6" y="0"><circle cx="18" cy="18" r="1.6" fill="#3A4657" fill-opacity="0.55"/></pattern>
+
+</defs>
+<rect width="1280" height="360" rx="18" fill="#0E1116"/>
+<g clip-path="url(#card)">
+<g mask="url(#m)">
+<circle cx="930.0" cy="180.0" r="330.0" fill="none" stroke="#18202B" stroke-width="1"/>
+<ellipse cx="930" cy="180" rx="112.9" ry="330" fill="none" stroke="#18202B"/>
+<ellipse cx="930" cy="180" rx="212.1" ry="330" fill="none" stroke="#18202B"/>
+<ellipse cx="930" cy="180" rx="285.8" ry="330" fill="none" stroke="#18202B"/>
+<ellipse cx="930" cy="180" rx="325.0" ry="330" fill="none" stroke="#18202B"/>
+<line x1="696.7" y1="-53.3" x2="1163.3" y2="-53.3" stroke="#18202B" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="644.2" y1="15.0" x2="1215.8" y2="15.0" stroke="#18202B" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="611.2" y1="94.6" x2="1248.8" y2="94.6" stroke="#18202B" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="600.0" y1="180.0" x2="1260.0" y2="180.0" stroke="#18202B" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="611.2" y1="265.4" x2="1248.8" y2="265.4" stroke="#18202B" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="644.2" y1="345.0" x2="1215.8" y2="345.0" stroke="#18202B" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="696.7" y1="413.3" x2="1163.3" y2="413.3" stroke="#18202B" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M640.0,70.0 Q660.4,117.2 700.0,150.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M700.0,150.0 Q743.4,189.5 800.0,205.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M690.0,270.0 Q721.4,293.4 760.0,300.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M760.0,300.0 Q821.2,309.4 880.0,290.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M860.0,90.0 Q892.7,119.0 935.0,130.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M935.0,130.0 Q975.9,102.8 1000.0,60.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M935.0,130.0 Q998.7,140.0 1060.0,120.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1000.0,60.0 Q1085.8,99.1 1180.0,95.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1010.0,232.0 Q1036.8,274.4 1080.0,300.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1010.0,232.0 Q1072.4,214.2 1120.0,170.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1120.0,170.0 Q1159.0,139.7 1180.0,95.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1120.0,170.0 Q1166.6,218.2 1230.0,240.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M880.0,290.0 Q952.0,276.6 1010.0,232.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M860.0,90.0 Q772.8,100.8 700.0,150.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1060.0,120.0 Q1123.0,121.9 1180.0,95.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1080.0,300.0 Q1162.2,288.0 1230.0,240.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M640.0,70.0 Q747.6,106.4 860.0,90.0" fill="none" stroke="#232D3A" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="640.0" cy="70.0" r="3.0" fill="#8994A2"/>
+<circle cx="700.0" cy="150.0" r="3.0" fill="#6B7685"/>
+<circle cx="690.0" cy="270.0" r="3.0" fill="#6B7685"/>
+<circle cx="760.0" cy="300.0" r="3.0" fill="#8994A2"/>
+<circle cx="860.0" cy="90.0" r="3.0" fill="#6B7685"/>
+<circle cx="935.0" cy="130.0" r="3.0" fill="#8994A2"/>
+<circle cx="1000.0" cy="60.0" r="3.0" fill="#6B7685"/>
+<circle cx="1010.0" cy="232.0" r="3.0" fill="#6B7685"/>
+<circle cx="1080.0" cy="300.0" r="3.0" fill="#8994A2"/>
+<circle cx="1120.0" cy="170.0" r="3.0" fill="#6B7685"/>
+<circle cx="1180.0" cy="95.0" r="3.0" fill="#6B7685"/>
+<circle cx="1230.0" cy="240.0" r="3.0" fill="#8994A2"/>
+<circle cx="880.0" cy="290.0" r="3.0" fill="#6B7685"/>
+<circle cx="1060.0" cy="120.0" r="3.0" fill="#6B7685"/>
+</g>
+<path d="M800.0,205.0 Q854.0,143.2 935.0,130.0" fill="none" stroke="#5AA9FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.9"/>
+<circle cx="935.0" cy="130.0" r="6.5" fill="#5AA9FF"/>
+<path d="M800.0,205.0 Q909.9,180.7 1010.0,232.0" fill="none" stroke="#5AA9FF" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.9"/>
+<circle cx="1010.0" cy="232.0" r="5.5" fill="#5AA9FF"/>
+<path d="M800.0,205.0 Q740.1,195.5 700.0,150.0" fill="none" stroke="#5AA9FF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.9"/>
+<circle cx="700.0" cy="150.0" r="4.5" fill="#5AA9FF"/>
+<path d="M800.0,205.0 Q953.7,129.9 1120.0,170.0" fill="none" stroke="#5AA9FF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.9"/>
+<circle cx="1120.0" cy="170.0" r="4.0" fill="#5AA9FF"/>
+<path d="M800.0,205.0 Q855.3,233.1 880.0,290.0" fill="none" stroke="#5AA9FF" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.9"/>
+<circle cx="880.0" cy="290.0" r="3.5" fill="#5AA9FF"/>
+<circle cx="800.0" cy="205.0" r="16.0" fill="none" stroke="#5AA9FF" stroke-width="1.4" stroke-opacity="0.6"/>
+<circle cx="800.0" cy="205.0" r="30.0" fill="none" stroke="#5AA9FF" stroke-width="1.4" stroke-opacity="0.32"/>
+<circle cx="800.0" cy="205.0" r="46.0" fill="none" stroke="#5AA9FF" stroke-width="1.4" stroke-opacity="0.14"/>
+<circle cx="800.0" cy="205.0" r="5.0" fill="#5AA9FF"/>
+</g>
+<text x="72" y="134" fill="#5B6676" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" letter-spacing="1.5">UNHCR · WORLD BANK · IDMC · UCDP</text>
+<text x="70" y="203" fill="#F0F3F6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="650" letter-spacing="-1">Nodes &amp; Nations</text>
+<text x="72" y="246" fill="#9AA4B2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="22">Migration intelligence for decisions</text>
+</svg>

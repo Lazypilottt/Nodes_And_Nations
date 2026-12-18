@@ -1,4 +1,6 @@
-# Nodes & Nations
+<p align="center">
+  <img src="docs/banner.svg" alt="Nodes &amp; Nations: migration intelligence for decisions" width="100%">
+</p>
 
 **Migration intelligence for decisions: plan for refugee arrivals, see next
 year's displacement risks, find labour-mobility partners, cut the cost of
